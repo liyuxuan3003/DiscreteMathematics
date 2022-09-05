@@ -1,0 +1,118 @@
+% Version:2021-12-12
+% Extension MathSymb
+
+\usepackage{amssymb}        %引入特殊的数学符号
+
+\usepackage{relsize}        %引入\mathlarger命令，使得行内公式可以完全以行间公式显示
+\usepackage{polynom}        %引入多项式长除
+\usepackage{extarrows}      %引入长带字等号
+\usepackage{yhmath}         %引入弧的记号
+
+%数集命令
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+%大括号的简写
+\newcommand{\cub}[1]{\left\{#1\right\}}
+
+%集合的简写
+\newcommand{\set}[2]{\left\{#1\ \middle|\ #2\right\}}    
+
+%补充数学运算符
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\arccot}{arccot}
+\DeclareMathOperator{\arcsec}{arcsec}
+\DeclareMathOperator{\arccsc}{arccsc}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\artanh}{artanh}
+
+%去心邻域的符号
+\newcommand{\Ur}{\mathring{U}}
+
+%最大值和最小值
+\newcommand{\cmax}[1]{\max\cub{#1}}                 %max{...}
+\newcommand{\cmin}[1]{\min\cub{#1}}                 %min{...}
+
+%组合数和排列数
+\newcommand{\Cb}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Pm}[2]{\mathrm{P}_{#1}^{#2}}
+
+%极限命令（无圆括号）
+\newcommand{\Lim}[3]{\lim_{#1\rightarrow#2}#3}                      % #1 -> #2 {#3}
+\newcommand{\LimS}[1]{\Lim{n}{\infty}{#1}}                          % n -> infty
+\newcommand{\LimFI}[1]{\Lim{x}{\infty}{#1}}                         % x -> infty
+\newcommand{\LimFX}[1]{\Lim{x}{x_0}{#1}}                            % x -> x_0
+\newcommand{\LimDX}[1]{\Lim{\Delta x}{0}{#1}}                       % delt{x} -> 0
+
+%极限命令（带圆括号）
+\newcommand{\Limb}[3]{\lim_{#1\rightarrow#2}\left(#3\right)}        % #1 -> #2 {#3}
+\newcommand{\LimbS}[1]{\Limb{n}{\infty}{#1}}                        % n -> infty
+\newcommand{\LimbFI}[1]{\Limb{x}{\infty}{#1}}                       % x -> infty
+\newcommand{\LimbFX}[1]{\Limb{x}{x_0}{#1}}                          % x -> x_0
+\newcommand{\LimbDX}[1]{\Limb{\Delta x}{0}{#1}}                     % delt{x} -> 0
+
+%微分符号\dif
+\newcommand*{\differentialx}{\mathop{}\!\mathrm{d}}                 %微分运算符的定义
+\NewDocumentCommand{\dif}{g}                                        %微分运算符的使用命令
+{
+    \IfNoValueTF{#1}
+    {\differentialx}                                                %若使用\dif     代表d
+    {\differentialx #1}                                             %若使用\dif{x}  代表dx
+}
+\newcommand{\dx}{\dif{x}}
+\newcommand{\dy}{\dif{y}}
+\newcommand{\du}{\dif{u}}
+\newcommand{\dv}{\dif{v}}
+\newcommand{\dt}{\dif{t}}
+\NewDocumentCommand{\Fdif}{ggE{^}{{}}}      %微分的比
+{
+    \IfValueTF{#2}
+    {\dfrac{\dif^{#3}{#1}}{\dif{#2}^{#3}}}
+    {
+        \IfValueTF{#1}
+        {\dfrac{\dif^{#3}}{\dif{#1}^{#3}}}
+        {\dfrac{\dif^{#3}{y}}{\dif{x}^{#3}}}
+    }
+}
+
+%增量符号\delt
+\NewDocumentCommand{\delt}{g}
+{
+    \IfNoValueTF{#1}
+    {\Delta}             %若使用\delt     代表Delta
+    {\Delta #1}          %若使用\delt{x}  代表Delta x
+}
+\NewDocumentCommand{\Fdet}{gg}              %增量的比
+{
+    \IfValueTF{#2}
+    {\dfrac{\delt{#1}}{\delt{#2}}}
+    {
+        \IfValueTF{#1}
+        {\dfrac{\delt}{\delt{#1}}}
+        {\dfrac{\delt{y}}{\delt{x}}}
+    }
+}
+
+%洛必达未定式
+\newcommand{\uzz}{\dfrac{0}{0}}                 %zz - zero/zero
+\newcommand{\uii}{\dfrac{\infty}{\infty}}       %ii - infty/infty
+
+%积分符号（带有dx）
+\NewDocumentCommand{\Intd}{O{}O{}mG{x}}
+{
+    \int_{#1}^{#2}#3\dif{#4}
+}
+%积分符号（不带dx）
+\NewDocumentCommand{\Int}{O{}O{}m}
+{
+    \int_{#1}^{#2}#3
+}
+\newcommand{\IntAB}[1]{\Int[a][b]{#1}}
+\newcommand{\IntAX}[1]{\Int[a][x]{#1}}
+\newcommand{\IntXB}[1]{\Int[x][b]{#1}}
+
+\newcommand{\Sum}[3]{\sum_{#1}^{#2}#3}
+\newcommand{\SumIN}[1]{\Sum{i=1}{n}{#1}}

@@ -1,0 +1,159 @@
+% Version:2021-11-25
+% Extension Figure
+
+\usepackage{graphicx}                   %引入插入外部图片的功能
+\usepackage{subfigure}                  %引入插入子图片的功能
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usetikzlibrary{through}
+\usetikzlibrary{intersections}
+
+%扩展图形环境
+\NewDocumentEnvironment{Figure}{O{H}m}
+{
+    \begin{figure}[#1]
+        \begin{center}
+}           %...
+{           %...
+        \end{center}
+        \caption{#2}
+        \label{图:#2}
+    \end{figure}
+}
+
+%扩展制图环境
+\NewDocumentEnvironment{Tikz}{O{H}mO{}}
+{
+    \begin{figure}[#1]
+        \begin{center}
+            \begin{tikzpicture}[#3]
+}               %...
+{               %...
+            \end{tikzpicture}
+        \end{center}
+        \caption{#2}
+        \label{图:#2}
+    \end{figure}
+}
+
+%----------------点绘制器----------------%
+%以下宏命令的末尾两个参数是可选的（即oo），有统一制式
+%倒数第二个参数指明标签的位置（center,left,right,above,below,...）
+%倒数第一个参数指明标签的内容（已经默认的为标签添加了数学环境）
+
+%其中...代表对应命令的中间参数（与具体命令特性相关的）
+%lCommand{O}...             创建点O 但不予标记
+%lCommand{O}...[right]      创建点O 在其右侧标记O
+%lCommand{O}...[right][Q]   创建点O 在其右侧标记Q
+
+%根据坐标创建一个点
+%语法：\lPoint{O}{x,y}
+%含义：创建点O，使得其坐标为(x,y)
+\NewDocumentCommand{\lPoint}{mmoo}
+{
+    \IfNoValueTF{#3}
+    {\coordinate (#1) at (#2);}
+    {
+        \IfNoValueTF{#4}
+        {\coordinate[label=#3:$#1$] (#1) at (#2);}
+        {\coordinate[label=#3:$#4$] (#1) at (#2);}
+    }
+}
+
+%根据给定点的坐标平移创建一个点
+%语法：\lShift{O}{A}{x,y}
+%含义：创建点O，使得其坐标为点A平移(x,y)的结果
+\NewDocumentCommand{\lShift}{mmmoo}
+{
+    \IfNoValueTF{#4}
+    {\coordinate (#1) at ([shift={+(#3)}] #2);}
+    {
+        \IfNoValueTF{#5}
+        {\coordinate[label=#4:$#1$] (#1) at ([shift={+(#3)}] #2);}
+        {\coordinate[label=#4:$#5$] (#1) at ([shift={+(#3)}] #2);}
+    }
+}
+
+%做两点的定比分点
+%语法：\lRatio{O}{A}{B}{p}
+%含义：创建点O，使得其为向量AB的p定比分点
+%说明：如果p为有单位数（例如3cm），则结果是保证向量AO的长度为p
+\NewDocumentCommand{\lRatio}{mmmmoo}
+{
+    \IfNoValueTF{#5}
+    {\coordinate (#1) at ($(#2)!#4!(#3)$);}
+    {
+        \IfNoValueTF{#6}
+        {\coordinate[label=#5:$#1$] (#1) at ($(#2)!#4!(#3)$);}
+        {\coordinate[label=#5:$#6$] (#1) at ($(#2)!#4!(#3)$);}
+    }
+}
+
+%将一点绕另一点旋转
+%语法：\lRoate{O}{A}{B}{p}{r}
+%含义：创建点O，使得其为向量AB的p定比分点绕点A旋转角度r所得的点
+%说明：如果p为有单位数（例如3cm），则结果是保证向量AO的长度为p
+\NewDocumentCommand{\lRoate}{mmmmmoo}
+{
+    \IfNoValueTF{#6}
+    {\coordinate (#1) at ($(#2)!#4!#5:(#3)$);}
+    {
+        \IfNoValueTF{#7}
+        {\coordinate[label=#6:$#1$] (#1) at ($(#2)!#4!#5:(#3)$);}
+        {\coordinate[label=#6:$#7$] (#1) at ($(#2)!#4!#5:(#3)$);}
+    }
+}
+
+%求两条直线的交点
+%语法：\lIntersect{O}{A}{B}{C}{D}
+%含义：创建点O，使得其为直线AB和直线CD的交点
+\NewDocumentCommand{\lIntersect}{mmmmmoo}
+{
+    \lRatio{TempIntersect1}{#2}{#3}{20cm}
+    \lRatio{TempIntersect2}{#3}{#2}{20cm}
+    \lRatio{TempIntersect3}{#4}{#5}{20cm}
+    \lRatio{TempIntersect4}{#5}{#4}{20cm}
+    \path[name path=TempIntersectPathA] (TempIntersect1)--(TempIntersect2);
+    \path[name path=TempIntersectPathB]
+    (TempIntersect3)--(TempIntersect4);
+    \coordinate[name intersections={of=TempIntersectPathA and TempIntersectPathB,by={#1}}];
+    \IfNoValueTF{#6}{}
+    {
+        \IfNoValueTF{#7}
+        {\node[#6] at (#1) {$#1$};}
+        {\node[#6] at (#1) {$#7$};}
+    }
+}
+
+%过点做给定直线的垂线，取垂足
+%语法：\lProject{O}{X}{A}{B}
+%含义：创建点O，使得其为过点X做直线AB的垂足
+\NewDocumentCommand{\lProject}{mmmmoo}
+{
+    \lRatio{TempProject1}{#3}{#4}{20cm}
+    \lRatio{TempProject2}{#4}{#3}{20cm}
+    \coordinate (#1) at ($(TempProject1)!(#2)!(TempProject2)$);
+    \IfNoValueTF{#5}{}
+    {
+        \IfNoValueTF{#6}
+        {\node[#5] at (#1) {$#1$};}
+        {\node[#5] at (#1) {$#6$};}
+    }
+}
+
+%做给定直线上一点的垂线，求其与另外一条直线的交点
+%语法：\lEroject{O}{A}{B}{C}{D}
+%含义：创建点O，使得其为过A做AB的垂线和直线CD的交点
+\NewDocumentCommand{\lEroject}{mmmmmoo}
+{
+    \lRoate{TempEroject1}{#2}{#3}{1cm}{90}
+    \lIntersect{#1}{#2}{TempEroject1}{#4}{#5}
+    \IfNoValueTF{#6}{}
+    {
+        \IfNoValueTF{#7}
+        {\node[#6] at (#1) {$#1$};}
+        {\node[#6] at (#1) {$#7$};}
+    }
+}
+
+%----------------点绘制器----------------%

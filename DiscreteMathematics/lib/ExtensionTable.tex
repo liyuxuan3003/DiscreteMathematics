@@ -1,0 +1,43 @@
+% Version:2021-11-25
+% Extension Table
+
+\usepackage{multirow}               %引入合并纵向单元格功能
+\usepackage{longtable}              %引入长表格的环境
+\usepackage{colortbl}               %引入单元格背景色功能
+\usepackage{makecell}               %引入单元格内换行功能
+
+%扩展表格环境
+\NewDocumentEnvironment{Table}{O{H}mO{\small}m}
+{
+    \begin{table}[#1]
+        \label{表:#2}
+        \caption{#2}
+        #3
+        \begin{center}
+            \begin{tabular}{#4}
+}               %...
+{               %...
+            \end{tabular}
+        \end{center}
+    \end{table}
+}
+
+%扩展长表环境
+\NewDocumentEnvironment{TableLong}{O{H}mmm}
+{
+    \begin{longtable}[#1]{#3}
+    \caption{#2\label{表:#2}}\\
+    \hline
+    #4
+    \hline
+    \endfirsthead
+    \caption{#2（续表）}\\
+    \endhead
+    \hline
+    \endfoot
+    \hline
+    \endlastfoot
+}   %...
+{   %...
+    \end{longtable}
+}

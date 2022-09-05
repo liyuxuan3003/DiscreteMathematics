@@ -1,0 +1,57 @@
+% Version:2021-11-25
+% Template ctexbook
+
+\documentclass[UTF8,a4paper]{ctexbook}
+
+\usepackage{geometry}
+\geometry
+{
+    left=1.25in,
+    right=1.25in,
+    top=1in,
+    bottom=1in
+}
+
+\usepackage[hidelinks]{hyperref}    %目录和引用的超链接
+
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}     %引入更多的颜色
+
+\usepackage{ulem}                   %引入波浪线和删除线
+\usepackage{mathpazo}               %引入另一种数学字体
+\usepackage{float}                  %引入浮动体的[H]选项
+\usepackage{tcolorbox}              %引入彩色文本框
+
+%控制扩展宏包
+\usepackage{xparse}                 %引入新一代的命令和环境定义方式
+\usepackage{ifthen}                 %引入判断和循环
+\usepackage{pgffor}                 %引入另一种循环
+\usepackage{xfp}                    %引入计算
+
+%定义常用的循环变量
+\newcounter{i}
+\newcounter{j}
+\newcounter{k}
+
+%英文字体
+\setmainfont{Times New Roman}   %衬线字体
+\setsansfont{Arial}             %无衬线体
+\setmonofont{Consolas}          %等宽字体
+
+%中文字体
+\setCJKmainfont[AutoFakeBold=true,AutoFakeSlant=true]{宋体}     %衬线字体
+\setCJKsansfont[AutoFakeBold=true,AutoFakeSlant=true]{黑体}     %无衬线体
+\setCJKmonofont[AutoFakeBold=true,AutoFakeSlant=true]{等线}     %等宽字体
+
+%文档框架
+\NewDocumentEnvironment{docframe}{}
+{
+    \zihao{5}                           %设置为五号字体
+    \maketitle                          %创建封面标题页
+    \tableofcontents                    %创建目录
+    \setlength{\parindent}{0pt}         %设置段首缩进
+    \setlength{\parskip}{6pt}           %设置段间距
+    \setcounter{secnumdepth}{3}         %设置编号至三级（section,subsection,subsubsection）
+}{}
+
+%带有名称的引用
+\newcommand{\Refx}[2]{[\textbf{#1 \ref{#1:#2}} #2]}

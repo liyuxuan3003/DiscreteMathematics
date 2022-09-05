@@ -1,0 +1,72 @@
+% Version:2021-12-07
+% Extension MathEnv
+
+\usepackage{amsmath}        %引入数学环境
+\usepackage{amsthm}         %引入定理环境
+
+\numberwithin{equation}{section}
+
+%----基于proof改造的数学环境----%
+\newenvironment{Proof}                      %证明
+{\begin{proof}[\indent\bf 证明]}            
+{\end{proof}}
+\newenvironment{Solution}                   %求解
+{\begin{proof}[\indent\bf 解]}              
+{\end{proof}}
+
+%----基于theorem改造的数学环境----%
+%设定环境格式为：标题粗体，内容正常
+\theoremstyle{definition}       
+%设定编号格式为：X.X.Y
+%其中X.X是section的编号
+%其中Y是该数学环境自身的编号
+\newtheorem{definition}{\indent 定义}[section]      %定义 独立编号
+\newtheorem{theorem}{\indent 定理}[section]         %定理 独立编号
+\newtheorem{lemma}[theorem]{\indent 引理}           %引理 和定理共用编号体系
+\newtheorem{corollary}[theorem]{\indent 推论}       %推论 和定理共用编号体系
+\newtheorem{proposition}[theorem]{\indent 命题}     %命题 和定理共用编号体系
+\newtheorem{example}{\indent 例}[section]           %示例 独立编号
+%以下是最终使用的环境，添加了可供引用的标签。
+\newenvironment{Definition}[1][]            %定义
+{\begin{definition}[#1]\label{定义:#1}}
+{\end{definition}}
+\newenvironment{Theorem}[1][]               %定理
+{\begin{theorem}[#1]\label{定理:#1}}
+{\end{theorem}}
+\newenvironment{Lemma}[1][]                 %引理
+{\begin{lemma}[#1]\label{引理:#1}}
+{\end{lemma}}
+\newenvironment{Corollary}[1][]             %推论
+{\begin{corollary}[#1]\label{推论:#1}}
+{\end{corollary}}
+\newenvironment{Proposition}[1][]           %命题
+{\begin{proposition}[#1]\label{命题:#1}}
+{\end{proposition}}
+\newenvironment{Example}[1][]               %示例
+{\begin{example}[#1]\label{例:#1}}
+{\end{example}}
+
+%无框的公式环境
+\NewDocumentEnvironment{Equation}{o}
+{
+    \begin{equation}
+        \IfValueT{#1}{\label{式:#1}}%
+}       %...
+{       %... 
+    \end{equation}
+
+}%上方的换行不可省略！
+
+%带框的公式环境
+\NewDocumentEnvironment{EquationBox}{o}
+{
+    \IfValueTF{#1}
+    {\begin{tcolorbox}[arc=0mm,title={\footnotesize \hfill #1}]}
+    {\begin{tcolorbox}[arc=0mm]}
+        \begin{equation}
+            \IfValueT{#1}{\label{式:#1}}
+}           %...
+{           %... 
+        \end{equation}
+    \end{tcolorbox}
+}
