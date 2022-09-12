@@ -1,18 +1,33 @@
-\input{lib/LaTeXHead.tex}
-\input{lib/ExtensionTable.tex}
-\input{lib/ExtensionFigure.tex}
-\input{lib/ExtensionMathSymb.tex}
-\input{lib/ExtensionMathEnv.tex}
-
-\input{local/LocalPackage.tex}
-\input{local/LocalCommand.tex}
-\title{DiscreteMathematics}
+\title{离散数学引论}
 \author{李宇轩}
 
-\begin{document}
-\begin{docframe}
+\documentclass{xNoteBook}
 
+\usepackage{xCommon}
+\usepackage{xMath}
+\usepackage{xFloat}
+
+\usepackage{Local}
+
+\begin{document}
+
+\setkeys{Gin}{draft}
+
+\maketitle
+
+\frontmatter
+\makesymb
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+
+\part{数理逻辑}
 \input{Chapter01.tex}
 
-\end{docframe}
+\appendix
+
+\backmatter
+
 \end{document}
