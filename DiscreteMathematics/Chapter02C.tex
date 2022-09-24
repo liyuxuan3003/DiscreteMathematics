@@ -1,0 +1,27 @@
+\section{谓词逻辑等值式}
+在谓词逻辑中，我们同样将使得$A\xiff B$为永真式的$A,B$称为等值的，并记作$A\xeq B$，这样我们在谓词逻辑中也可以研究等值式了，先前\xref{tab:常用的等值式}仍然适用，这里列出一些新的公式。
+
+\begin{TableLong}[常用的谓词逻辑等值式]
+{l@{}>{$}r<{$}@{\hspace{0.5em}$\xeq$\hspace{0.5em}}>{$}l<{$}lc}
+<名称&\mc{2}(c){等值式}&说明&序号\\>
+\mr{2}{量词否定}
+&\neg\forall xA(x)&\exists x\neg A(x)&任意性的否定即否定性质的存在性&01\\
+&\neg\exists xA(x)&\forall x\neg A(x)&存在性的否定即否定性质的任意性&02\\ \hlinelig
+\mr{4}{量词辖域收缩1}
+&\forall x(A(x)\xcon B)&\forall xA(x)\xcon B&--&03\\
+&\forall x(A(x)\xdis B)&\forall xA(x)\xdis B&--&04\\
+&\exists x(A(x)\xcon B)&\exists xA(x)\xcon B&--&05\\
+&\exists x(A(x)\xdis B)&\exists xA(x)\xdis B&--&06\\ \hlinelig
+\mr{4}{量词辖域收缩2}
+&\forall x(A(x)\ximp B)&\exists xA(x)\ximp B&注意任意性变存在性&07\\
+&\forall x(B\ximp A(x))&B\ximp \forall xA(x)&--&08\\
+&\exists x(A(x)\ximp B)&\exists xA(x)\ximp B&--&09\\
+&\exists x(B\ximp A(x))&B\ximp \forall xA(x)&注意存在性变任意性&10\\ \hlinelig
+\mr{2}{量词分配}
+&\forall x(A(x)\xcon B(x))&\forall xA(x)\xcon \forall xB(x)&任意性对合取的分配律&11\\
+&\exists x(A(x)\xdis B(x))&\exists xA(x)\xdis \exists xB(x)&存在性对析取的分配律&12\\ \hlinelig
+\mr{2}{量词交换}
+&\forall x\forall y A(x,y)&\forall y\forall x A(x,y)&任意性之间可以交换&13\\
+&\exists x\exists y A(x,y)&\exists y\exists x A(x,y)&存在性之间可以交换&13\\
+\end{TableLong}
+由于谓词逻辑的复杂性，以上证明从略。

@@ -1,0 +1,159 @@
+\section{谓词逻辑的基本概念}
+谓词逻辑中，为了更为具体的描述命题，我们引入了“个体词、谓词、量词”三个新的概念。
+\begin{center}
+    \ttfamily
+
+    任意的整数都是有理数。
+
+    存在一个质数是偶数。
+\end{center}
+在该例中，“整数、质数”是个体词，“是有理数、是偶数”是谓词，“任意、存在”是量词，因此简单的说，个体词是我们讨论的对象，谓词是对个体词的描述，量词是对个体词数量的描述。
+
+\subsection{谓词与个体词}
+\begin{BoxDefinition}[个体词]
+    \uwave{个体词}是指命题中一切讨论的对象，可以是抽象概念，可以是具体事物。
+
+    \begin{itemize}
+        \item 表示具体或特定的个体的个体词，称为\uwave{个体常项}，习惯上用$a\hspace{0.08em},b\hspace{0.08em},c\hspace{0.08em},\cdots$表示。
+        \item 表示抽象或泛指的个体的个体词，称为\uwave{个体变项}，习惯上用$x,y,z,\cdots$表示。
+    \end{itemize}
+    个体变项的取值范围称为\uwave{个体域}或\uwave{论域}，可以是有限的集合，可以是无限的集合。
+    
+    个体域在无特别声明时，我们认为其由一切对象组成，称之为\uwave{全总个体域}。
+\end{BoxDefinition}
+\fancyref{def:个体词}中比较难理解的就是个体常项和个体变项的差异，我们可以考虑这样的两个例子，如“$A$是整数”和“$42$是整数”，这里$A$和$42$就分别是个体变项和个体常项，而此处$A$的取值范围就是所谓的个体域，如果其个体域是$\Z$，那么这就构成了一个值为真的命题常项，如果其个体域是$\R$，那么这就构成了一个命题变项，而其值由$A$的具体取值确定。
+
+\begin{BoxDefinition}[谓词]
+    谓词是指对个体词性质或个体词间关系的描述，通常用$F,G,H,\cdots$表示。
+    \begin{itemize}
+        \item 表示具体性质或关系的谓词，称为\uwave{谓词常项}。
+        \item 表示抽象性质或关系的谓词，称为\uwave{谓词变项}。
+    \end{itemize}
+    将“个体词$x$具有性质$F$”或“个体词$x,y$间具有关系$L$”分别记作
+    \begin{Equation}
+        F(x)\qquad L(x,y)
+    \end{Equation}
+    将$F(x)$和$L(x,y)$这类由个体词和谓词的联合体仍然称为谓词。
+
+    谓词中包含的个体变项的数目称为\uwave{元数}，含$n$个个体词的谓词称为\ \uwave{$n$元谓词}。
+    \begin{itemize}
+        \item 当$n=1$时的一元谓词表示个体词的性质。
+        \item 当$n\geq 2$时的二元谓词表示个体词之间的关系。
+    \end{itemize}
+\end{BoxDefinition}
+\fancyref{def:谓词}中，例如“……具有性质$P$”和“……是无理数”就分别表示谓词变项和谓词常项，这与先前个体变项和个体常项的概念是相似的，前者的含义取决于$P$的内容。
+
+其实谓词的概念和函数的概念是有些相似的，例如
+\begin{center}
+    \ttfamily
+
+    $A$和$B$是互质的\qquad $A$和$3$是互质的
+\end{center}
+若以$L(x,y)$表示“$x$和$y$是互质的”，上面的例子就可以分别表示为$L(A,B)$和$L(A,3)$。
+
+需要注意的是，如果就谓词本身而言，那么$L$显然是一个二元谓词，但如果就谓词和个体词的联合体而言，这里$L(A,B)$仍然是二元谓词，而$L(A,3)$则就只是一元谓词，因为其中就只包含了一个个体变项，我们可以令$F(A)=L(A,3)$并记一元谓词$F$为“$x$和$3$是互质的”
+
+另外通常来说谓词（指谓词和个体词的联合体）是命题变项，因为其值需要取决于谓词中的个体词的取值，但是特别的情况是我们将谓词中所有的个体变项均取为个体常项，继承上面的例子，例如$L(2,3)$表示“$2$和$3$是互质的”就构成命题常项，它的值显然为真。我们愿意将这类不带有任何个体变项的谓词称为\ \uwave{$0$元谓词}，因此，\empx{简单命题都可以用$0$元谓词表示}，或者说，\empx{简单命题可以视为谓词的特殊情形}。所以，先求命题逻辑中的联结词同样可以用在谓词逻辑中，只不过此时其联结的“命题”看起来不再是“$p,q$”而是诸如“$F(x),L(x,y)$”的东西。\vspace{-0.2cm}
+
+\subsection{量词的分类}\vspace{-0.05cm}
+谓词和个体词的组合有时并不能表达所有的含义，仍以“$A$是整数”为例，我们前面已经讨论过在$A$的论域是$\R$时，取决于$A$的具体取值，这可能是真命题，这也可能是假命题，总之是命题变项，但只要稍稍改变一下，例如“任意的$A$都是整数”或“存在一个$A$是整数”，尽管这里面仍然包含了个体变项，但它们显然均有确定的值，前者是假命题，后者是真命题。
+
+在上述讨论中的“任意的”和“存在一个”即是一种对个体变项$A$的数量描述，这就是所谓的\uwave{量词}。但是不同于自然语言中“很多个、三个、两个、一个”这样花样繁多的量词形式，在逻辑中的量词其实只有\textbf{任意}和\textbf{存在}两个，作为术语，我们分别称之为全称量词和存在量词。
+
+\begin{BoxDefinition}[全称量词]
+    \uwave{全称量词}表示\uwave{任意}，用符号$\forall$表示，对应自然语言中的“任意的”、“所有的”、“一切”。
+
+    全称量词适用于以下的命题
+    \begin{center}
+        \ttfamily 对于任意的$x$，均有性质$F$。
+    \end{center}
+    我们可以将其符号化为\footnote[2]{所谓任意就是ForAll，这里记号$\forall$实际就是一个上下颠倒的A。}
+    \begin{Equation}
+        \forall xF(x)
+    \end{Equation}
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[存在量词]*
+    \uwave{存在量词}表示\uwave{存在}，用符号$\exists$表示，对应自然语言中的“存在着”、“至少有一个”。
+
+    存在量词适用于以下的命题
+    \begin{center}
+        \ttfamily 至少存在一个$x$，具有性质$F$。
+    \end{center}
+    我们可以将其符号化为\footnote[2]{所谓存在就是Exists，这里记号$\exists$实际就是一个左右颠倒的E。}
+    \begin{Equation}
+        \exists xF(x)
+    \end{Equation}
+\end{BoxDefinition}
+基于\xref{def:全称量词}和\xref{def:存在量词}，就可以将“任意的$A$都是整数”和“存在一个$A$都是整数”分别符号化为$\forall A F(A)$和$\exists A F(A)$，其中$F(x)$表示$x$是整数。但这一切的前提是$A$的个体域是实数域$\R$，假若$A$的个体域取全总个体域，这就会产生诸如“微电子学院是整数”之类毫无意义的句子，因此我们有必要引入一个新的谓词，将我们的目标个体从全总个体域中分离。
+\begin{BoxDefinition}[包含特性的全称量词]
+    全称量词也可以适用于以下的命题
+    \begin{center}
+        \ttfamily
+
+        对于任意的$x$，如果它满足特性$M(x)$，那么均具有性质$F$。
+    \end{center}
+    我们可以将其符号化为
+    \begin{Equation}
+        \forall(M(x)\ximp F(x))
+    \end{Equation}
+\end{BoxDefinition}
+\begin{BoxDefinition}[包含特性的存在量词]
+    存在量词也可以适用于以下的命题
+    \begin{center}
+        \ttfamily
+
+        至少存在一个$x$，它满足特性$M(x)$，并且具有性质$F$。
+    \end{center}
+    我们可以将其符号化为
+    \begin{Equation}
+        \exists(M(x)\xcon F(x))
+    \end{Equation}
+\end{BoxDefinition}
+在\xref{def:包含特性的全称量词}和\xref{def:包含特性的存在量词}中的$M(x)$有一个特别的名称，称为\uwave{特性谓词}。
+
+在\xref{def:包含特性的全称量词}和\xref{def:包含特性的存在量词}中应注意，全称量词使用蕴含联结词，存在量词使用合取联结词，而我们知道，蕴含$p\ximp q$和合取$p\xcon q$的唯一区别在于前件$p$为假时，命题是恒真还是恒假
+\begin{itemize}
+    \item 全称量词$\forall x(\cdots)$为真表示“对于任意的$x$其后续命题都必须恒真”，即便遇到了某个并不满足特性谓词$M(x)$的$x$也不应影响整个任意性命题的成立，故用蕴含联结词。
+    \item 存在量词$\exists x(\cdots)$为真表示“只要存在一个$x$使得后续命题为真即可”，所以如果我们遇到了并不满足特性谓词$M(x)$的$x$我们显然不能视为命题成立，故用合取联结词。
+\end{itemize}
+这就解释了全称量词和存在量词在联结词使用上的差异性。
+
+\begin{BoxFormula}[有限集上的全称量词]
+    当$x$个体域为有限集$\qty{a_1,a_2,\cdots,a_n}$时，对于任意谓词$F(x)$
+    \begin{Equation}
+        \forall xF(x)\xeq F(a_1)\xcon F(a_2)\xcon\cdots \xcon F(a_n)
+    \end{Equation}
+    即个体域为有限集时，全称量词相当于各元素应用谓词后的合取。
+\end{BoxFormula}
+
+\begin{BoxFormula}[有限集上的存在量词]
+    当$x$个体域为有限集$\qty{a_1,a_2,\cdots,a_n}$时，对于任意谓词$F(x)$
+    \begin{Equation}
+        \exists xF(x)\xeq F(a_1)\xdis F(a_2)\xdis\cdots \xdis F(a_n)
+    \end{Equation}
+    即个体域为有限集时，存在量词相当于各元素应用谓词后的析取。
+\end{BoxFormula}
+
+\xref{fml:有限集上的全称量词}和\xref{fml:有限集上的存在量词}表明，当个体域为有限集时，我们可以将全称量词和存在量词的作用转化为命题逻辑中的命题公式，但应注意，这种转化的想法只能适用于个体域为有限集的情形。
+
+另外当多个量词同时出现时，我们不能随意颠倒它们的顺序，否则会导致意义的变化，例如
+\begin{center}
+    \ttfamily
+    对于任意的实数$x$，存在实数$y$，使得$x+y=42$。
+\end{center}
+若记$F(x,y):x+y=42$，取个体域为实数域$\R$，那么该命题可以符号化为
+\begin{Equation}
+    \forall x\exists y F(x,y)
+\end{Equation}
+但是如果我们将上式的量词顺序颠倒
+\begin{Equation}
+    \exists y\forall x F(x,y)
+\end{Equation}
+这样其意义就会变化为
+\begin{center}
+    \ttfamily
+    存在实数$y$，对于任意的实数$x$，使得$x+y=42$。
+\end{center}
+这样意义就完全不同了，原先的是真命题，现在的是假命题，可见，\empx{量词顺序不能随意颠倒}。
+

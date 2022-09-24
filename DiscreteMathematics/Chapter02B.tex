@@ -1,0 +1,116 @@
+\section{谓词逻辑公式}
+在\xref{sec:谓词逻辑的基本概念}中初步介绍了谓词逻辑的有关概念和相应的符号化方法，但与命题逻辑相似，并不是任何随意拼凑的符号都是命题，例如$\exists xF(x)$是命题，而$x\exists\exists\exists\exists\exists\exists\exists$看起来则像是某些规则类怪谈中的句子，总之绝对不是命题，因此有必要给出谓词逻辑公式的严格形式化定义。
+
+\begin{BoxDefinition}[谓词公式的字母表]*
+    谓词公式允许使用以下的字母表
+    \begin{enumerate}
+        \item 个体常项：$a,b,c,\cdots$
+        \item 个体变项：$x,y,z,\cdots$
+        \item 函数符号：$f,g,h,\cdots$
+        \item 谓词符号：$F,G,H,\cdots$
+        \item 量词符号：$\forall,\exists$
+        \item 联结符号：$\xneg,\xcon,\xdis,\ximp,\xiff$
+        \item 左括号：$($
+        \item 右括号：$)$
+        \item 逗号：$,$
+    \end{enumerate}
+    谓词公式总是由以上字母表中的记号组成的字符串。
+\end{BoxDefinition}
+这里需要说明一下\xref{def:谓词公式的字母表}中的函数符号是什么意思，它与谓词符号是不同的，它是指个体变项至个体变项的映射，例如“对于任意的实数$x$和$y$，均有$x+y=42$成立”，那么就要用函数符号$f(x,y):x+y$和谓词符号$F(z):z=42$将其表示为$\forall x\forall yF(f(x,y))$，诚然这里的函数符号可以并入谓词符号中，但是有时不这样做会更有灵活性（将两个不同层次解耦）。
+
+\begin{BoxDefinition}[谓词公式的项]
+    谓词公式的项的递归定义如下
+    \begin{enumerate}
+        \item 个体常项是项。
+        \item 个体变项是项。
+        \item 若$\phi$是任意$n$元函数，且$t_1,t_2,\cdots,t_n$是项，则$\phi(t_1,t_2,\cdots,t_n)$也是项。
+        \item 只有有限次使用以上步骤构成的符号串才是项。
+    \end{enumerate}
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[谓词公式]*
+    谓词公式中，如果$R$是谓词而$t_1,t_2,\cdots,t_n$是项，那么$R(t_1,t_2,\cdots,t_n)$是原子公式。
+
+    \uwave{谓词公式}递归定义如下
+    \begin{enumerate}
+        \item 原子公式是谓词公式。
+        \item 如果$A$是谓词公式，则符号串$(\xneg A)$也是谓词公式。
+        \item 如果$A,B$是谓词公式，则符号串$(A\xcon B)$也是谓词公式。
+        \item 如果$A,B$是谓词公式，则符号串$(A\xdis B)$也是谓词公式。
+        \item 如果$A,B$是谓词公式，则符号串$(A\ximp B)$也是谓词公式。
+        \item 如果$A,B$是谓词公式，则符号串$(A\xiff B)$也是谓词公式。
+        \item 如果$A$是谓词公式，则符号串$\forall xA$和$\exists xA$也是谓词公式。
+        \item 只有有限次使用以上步骤构成的符号串才是谓词公式。
+    \end{enumerate}
+\end{BoxDefinition}
+
+\subsection{量词的辖域}
+\begin{BoxDefinition}[量词的辖域]
+    在谓词公式$\forall xA$和$\exists xA$中，称$x$为\uwave{指导变项}，称$A$为相应量词的\uwave{辖域}。
+    
+    在某个量词的辖域内
+    \begin{itemize}
+        \item 将指导变项的所有出现称为\uwave{约束出现}。
+        \item 将其他变项的所有出现称为\uwave{自由出现}。
+    \end{itemize}
+\end{BoxDefinition}
+例如$\forall x F(x,y)$和$\forall x(M(x)\to F(x))$中的$x$均为约束出现，而前者的$y$是自由出现。由此我们注意到一些谓词公式中仅含约束出现，而不含自由出现，这类公式具有一个特别的名称。
+\begin{BoxDefinition}[闭式]
+    若谓词公式$A$中无自由出现的个体变项，则称$A$是封闭的谓词公式，简称\uwave{闭式}。
+\end{BoxDefinition}
+
+\subsection{谓词公式的换名规则}
+\begin{BoxTheorem}[换名规则]
+    可以将指导变项及其辖域中所有约束出现，替换为公式中没有出现的个体变项符号。
+\end{BoxTheorem}
+
+例如$\forall xF(x)\xdis G(x,y)$中的$x$同时为第一部分的约束出现和第二部分的自由出现，经过换名
+\begin{Equation}
+    \forall xF(x)\xdis G(x,y)
+    \xeq
+    \forall zF(z)\xdis G(x,y)
+\end{Equation}
+这样就可以避免同样记号在公式的不同部分表达两个完全无关的变项，从而避免混淆。
+
+\subsection{谓词公式的解释和赋值}
+在命题逻辑中，讨论公式的恒真和恒假或可满足性，只需要考虑公式在所有可能的赋值下的取值，即列出真值表即可。但是，在谓词逻辑中，由于我们引入了函数和谓词，情况变得更为复杂，原先对命题的赋值变为了对个体变项的赋值，介于其可能的连续取值，我们就不能通过真值表处理了，并且在此之前我们还需要指定函数变项和谓词变项的所指，我们称为解释。
+
+\begin{BoxDefinition}[谓词公式的解释]*
+    谓词公式的解释由以下三部分组成
+    \begin{enumerate}
+        \item 指定非空个体域$D$。
+        \item 给论及的每一个函数变项符号指定一个$D$上的函数。
+        \item 给论及的每一个谓词变项符号指定一个$D$上的谓词。
+    \end{enumerate}
+\end{BoxDefinition}
+在给定解释$F(x):x=42$和$D:\R$之后，诸如$\exists xF(x)$的闭式就已经成为命题，而$F(y)$则尚且不构成命题，因为这里还存在一个未知的个体变项$y$，我们还需要进一步对其赋值。
+
+\begin{BoxDefinition}[谓词公式的赋值]
+    谓词公式在解释$I$下的\uwave{赋值}，是指，
+    
+    谓词公式在给定解释$I$时，对每个自由出现的个体变项指定个体域中的一个元素。
+\end{BoxDefinition}
+
+\empx{在给定解释和赋值下，任何公式都是命题}，闭式与赋值无关，闭式只需给定解释就构成命题。
+
+\begin{BoxDefinition}[谓词公式的分类]
+    若$A$为一个谓词公式，那么
+    \begin{itemize}
+        \item 若$A$在所有解释和赋值下的值都为$1$，则称$A$为永真式或\uwave{逻辑有效式}。
+        \item 若$A$在所有解释和赋值下的值都为$0$，则称$A$为永假式或矛盾式。
+        \item 若$A$至少存在一个解释和该解释下的一个赋值使得$A$为真，则称$A$为可满足式。
+    \end{itemize}
+\end{BoxDefinition}
+
+\fancyref{def:谓词公式的分类}与先求\fancyref{def:命题公式的分类}是完全类似的，但是由于谓词公式的复杂性，谓词公式的可满足性在一般情况下是不可判定的，即不存在一个可行的算法能够判断任一公式是否是可满足的，但对于某些特殊情况，可以判断其是否永真或永假。
+\begin{BoxDefinition}[代换实例]
+    设$A_0$是含命题变项$p_1,p_2,\cdots,p_n$的命题公式，而$B_1,B_2,\cdots,B_n$是$n$个谓词公式。
+
+    我们称用$B_i$处处代换命题公式$A_0$中的$p_i$所得的谓词公式$A$是$A_0$的\uwave{代换实例}。
+\end{BoxDefinition}
+\begin{BoxTheorem}[永真式的代换实例]
+    如果一个命题公式是永真式，那么其任一的代换实例都是永真式。
+\end{BoxTheorem}
+\begin{BoxTheorem}[永假式的代换实例]
+    如果一个命题公式是永假式，那么其任一的代换实例都是永假式。
+\end{BoxTheorem}
