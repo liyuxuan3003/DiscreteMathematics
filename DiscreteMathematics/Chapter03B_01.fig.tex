@@ -1,0 +1,15 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}[scale=0.7]
+    
+\draw[save path=\rec] (-5,-3) rectangle (5,3) node[below left] {$E$};
+
+\draw[save path=\ca] (-1.3,0) node[left=0.5cm]  {$A$} circle[radius=2.3];
+\draw[save path=\cb] (+1.3,0) node[right=0.5cm] {$B$} circle[radius=2.3];
+
+\clip[use path=\ca];
+\fill[use path=\cb,fill=black,fill opacity=0.1];
+
+\end{tikzpicture}
+\end{document}

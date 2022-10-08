@@ -1,0 +1,92 @@
+\section{二元关系的定义}
+本节我们研究一个与二阶笛卡尔积密切相关的重要概念，即所谓的二元关系。
+
+\begin{BoxDefinition}[二元关系]
+    如果一个集合以有序对为元素，则称该集合是一个\uwave{二元关系}，通常记作$R$。
+
+    对于二元关系$R$，如果$\<x,y>\in R$，则记作
+    \begin{Equation}
+        x\mathop{R}y
+    \end{Equation}
+    对于二元关系$R$，如果$\<x,y>\notin R$，则记作
+    \begin{Equation}
+        x\mathop{\not\hspace{-0.25em}R}y
+    \end{Equation}
+    由$A\times B$的任何子集所定义的二元关系称为 \uwave{$A$到$B$的二元关系}。
+    
+    由$A^2=A\times A$的任何子集所定义的二元关系则称为\uwave{$A$上的二元关系}。
+\end{BoxDefinition}
+\fancyref{def:二元关系}的描述听着有些玄乎，但其实很好理解，正如本章开头所说，\empx{所谓二元关系，就是两个集合间元素的某种联系}，对于取自$A,B$的元素$x,y$，它们间有两种情况
+\begin{itemize}
+    \item 若关系$R$的集合中包含$\<x,y>$，那么就认为$x$与$y$是“有联系”的，即$x\mathop{R}y$。
+    \item 若关系$R$的集合中不含$\<x,y>$，那么就认为$x$与$y$是“无联系”的，即$x\mathop{\not\hspace{-0.25em}R}y$。
+\end{itemize}
+由此可见，二元关系就是这种元素间的联系所构成的整体，在数学结构上，二元关系是通过将其认为有联系的元素构成的有序对$\<x,y>$加入其集合的方式，来表征它对联系的选择。而所谓的“$A$到$B$的二元关系”或“$A$上的二元关系”，指的就是二元关系两端的元素的讨论范围。
+
+由以上讨论可以看出，二元关系$R$也可以通过布尔矩阵$(r_{ij})$表示
+\begin{itemize}
+    \item 以行号$i$\hspace{0.5em}为集合$A=\qty{x_1,x_2,\cdots,x_m}$中元素$x_i$的标号。
+    \item 以列号$j$为集合$B=\qty{y_1,y_2,\cdots,y_n}$\hspace{0.75em}中元素$y_j$的标号。
+\end{itemize}
+这样，如果$a_i$与$b_j$间有联系就记$r_{ij}=1$，如果$a_i$与$b_j$间无联系就记$r_{ij}=0$，即
+\begin{Equation}
+    r_{ij}=\begin{cases}
+        1,&x\mathop{R}y\\
+        0,&x\mathop{\not\hspace{-0.25em}R}y
+    \end{cases}
+\end{Equation}
+
+这样构成的矩阵$(r_{ij})$称为二元关系$R$的\uwave{关系矩阵}
+\begin{Equation}
+    (r_{ij})=
+    \begin{pmatrix}
+        r_{11}&r_{12}&\cdots&r_{1n}\\
+        r_{21}&r_{22}&\cdots&r_{2n}\\
+        \vdots&\vdots&\ddots&\vdots\\
+        r_{m1}&r_{m2}&\cdots&r_{mn}
+    \end{pmatrix}
+\end{Equation}
+显然若$\abs{A}=m$而$\abs{B}=n$，那么$A\times B$上的关系矩阵$R$即为$m\times n$型矩阵，由于每个元素都只有$0,1$两种取法，因此矩阵共有$2^{mn}$种可能，即$A\times B$上总共有$2^{mn}$种二元关系。
+
+\subsection{特殊的二元关系}
+正如在矩阵中有许多特别的方阵，定义在$A$上的二元关系中也有许多特别的二元关系。
+\begin{BoxDefinition}[空关系]
+    定义空集$\empty$作为$A$上的关系时，称作\uwave{空关系}。
+\end{BoxDefinition}
+\begin{BoxDefinition}[恒等关系]
+    定义$A$上的恒等关系$I_A$为
+    \begin{Equation}
+        I_{A}=\qty{\<x,x>\mid x\in A}
+    \end{Equation}
+\end{BoxDefinition}
+\begin{BoxDefinition}[全域关系]
+    定义$A$上的全域关系$E_A$为
+    \begin{Equation}
+        E_{A}=\qty{\<x,y>\mid x\in A\con y\in A}=A\times A
+    \end{Equation}
+\end{BoxDefinition}
+全域关系$E_A$、恒等关系$I_A$、空关系$\empty$，三者对应的矩阵分别是
+\begin{Equation}
+    E_A=
+    \begin{pmatrix}
+        1&1&\cdots&1\\
+        1&1&\cdots&1\\
+        \vdots&\vdots&\ddots&\vdots\\
+        1&1&\cdots&1
+    \end{pmatrix}\qquad
+    I_A=
+    \begin{pmatrix}
+        1&0&\cdots&0\\
+        0&1&\cdots&0\\
+        \vdots&\vdots&\ddots&\vdots\\
+        0&0&\cdots&1
+    \end{pmatrix}\qquad
+    \empty=
+    \begin{pmatrix}
+        0&0&\cdots&0\\
+        0&0&\cdots&0\\
+        \vdots&\vdots&\ddots&\vdots\\
+        0&0&\cdots&0
+    \end{pmatrix}
+\end{Equation}
+即分别对应“全一矩阵”，“单位矩阵”，“全零矩阵”，这种想法会帮助我们记忆三者的意义。

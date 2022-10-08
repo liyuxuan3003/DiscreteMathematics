@@ -9,7 +9,7 @@
         \item 函数符号：$f,g,h,\cdots$
         \item 谓词符号：$F,G,H,\cdots$
         \item 量词符号：$\forall,\exists$
-        \item 联结符号：$\xneg,\xcon,\xdis,\ximp,\xiff$
+        \item 联结符号：$\neg,\con,\dis,\imp,\iffx$
         \item 左括号：$($
         \item 右括号：$)$
         \item 逗号：$,$
@@ -34,11 +34,11 @@
     \uwave{谓词公式}递归定义如下
     \begin{enumerate}
         \item 原子公式是谓词公式。
-        \item 如果$A$是谓词公式，则符号串$(\xneg A)$也是谓词公式。
-        \item 如果$A,B$是谓词公式，则符号串$(A\xcon B)$也是谓词公式。
-        \item 如果$A,B$是谓词公式，则符号串$(A\xdis B)$也是谓词公式。
-        \item 如果$A,B$是谓词公式，则符号串$(A\ximp B)$也是谓词公式。
-        \item 如果$A,B$是谓词公式，则符号串$(A\xiff B)$也是谓词公式。
+        \item 如果$A$是谓词公式，则符号串$(\neg A)$也是谓词公式。
+        \item 如果$A,B$是谓词公式，则符号串$(A\con B)$也是谓词公式。
+        \item 如果$A,B$是谓词公式，则符号串$(A\dis B)$也是谓词公式。
+        \item 如果$A,B$是谓词公式，则符号串$(A\imp B)$也是谓词公式。
+        \item 如果$A,B$是谓词公式，则符号串$(A\iffx B)$也是谓词公式。
         \item 如果$A$是谓词公式，则符号串$\forall xA$和$\exists xA$也是谓词公式。
         \item 只有有限次使用以上步骤构成的符号串才是谓词公式。
     \end{enumerate}
@@ -64,11 +64,11 @@
     可以将指导变项及其辖域中所有约束出现，替换为公式中没有出现的个体变项符号。
 \end{BoxTheorem}
 
-例如$\forall xF(x)\xdis G(x,y)$中的$x$同时为第一部分的约束出现和第二部分的自由出现，经过换名
+例如$\forall xF(x)\dis G(x,y)$中的$x$同时为第一部分的约束出现和第二部分的自由出现，经过换名
 \begin{Equation}
-    \forall xF(x)\xdis G(x,y)
+    \forall xF(x)\dis G(x,y)
     \xeq
-    \forall zF(z)\xdis G(x,y)
+    \forall zF(z)\dis G(x,y)
 \end{Equation}
 这样就可以避免同样记号在公式的不同部分表达两个完全无关的变项，从而避免混淆。
 

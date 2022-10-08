@@ -95,7 +95,7 @@
     \end{center}
     我们可以将其符号化为
     \begin{Equation}
-        \forall(M(x)\ximp F(x))
+        \forall(M(x)\imp F(x))
     \end{Equation}
 \end{BoxDefinition}
 \begin{BoxDefinition}[包含特性的存在量词]
@@ -107,12 +107,12 @@
     \end{center}
     我们可以将其符号化为
     \begin{Equation}
-        \exists(M(x)\xcon F(x))
+        \exists(M(x)\con F(x))
     \end{Equation}
 \end{BoxDefinition}
 在\xref{def:包含特性的全称量词}和\xref{def:包含特性的存在量词}中的$M(x)$有一个特别的名称，称为\uwave{特性谓词}。
 
-在\xref{def:包含特性的全称量词}和\xref{def:包含特性的存在量词}中应注意，全称量词使用蕴含联结词，存在量词使用合取联结词，而我们知道，蕴含$p\ximp q$和合取$p\xcon q$的唯一区别在于前件$p$为假时，命题是恒真还是恒假
+在\xref{def:包含特性的全称量词}和\xref{def:包含特性的存在量词}中应注意，全称量词使用蕴含联结词，存在量词使用合取联结词，而我们知道，蕴含$p\imp q$和合取$p\con q$的唯一区别在于前件$p$为假时，命题是恒真还是恒假
 \begin{itemize}
     \item 全称量词$\forall x(\cdots)$为真表示“对于任意的$x$其后续命题都必须恒真”，即便遇到了某个并不满足特性谓词$M(x)$的$x$也不应影响整个任意性命题的成立，故用蕴含联结词。
     \item 存在量词$\exists x(\cdots)$为真表示“只要存在一个$x$使得后续命题为真即可”，所以如果我们遇到了并不满足特性谓词$M(x)$的$x$我们显然不能视为命题成立，故用合取联结词。
@@ -122,7 +122,7 @@
 \begin{BoxFormula}[有限集上的全称量词]
     当$x$个体域为有限集$\qty{a_1,a_2,\cdots,a_n}$时，对于任意谓词$F(x)$
     \begin{Equation}
-        \forall xF(x)\xeq F(a_1)\xcon F(a_2)\xcon\cdots \xcon F(a_n)
+        \forall xF(x)\xeq F(a_1)\con F(a_2)\con\cdots \con F(a_n)
     \end{Equation}
     即个体域为有限集时，全称量词相当于各元素应用谓词后的合取。
 \end{BoxFormula}
@@ -130,7 +130,7 @@
 \begin{BoxFormula}[有限集上的存在量词]
     当$x$个体域为有限集$\qty{a_1,a_2,\cdots,a_n}$时，对于任意谓词$F(x)$
     \begin{Equation}
-        \exists xF(x)\xeq F(a_1)\xdis F(a_2)\xdis\cdots \xdis F(a_n)
+        \exists xF(x)\xeq F(a_1)\dis F(a_2)\dis\cdots \dis F(a_n)
     \end{Equation}
     即个体域为有限集时，存在量词相当于各元素应用谓词后的析取。
 \end{BoxFormula}

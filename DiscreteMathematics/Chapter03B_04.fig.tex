@@ -1,0 +1,25 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}[scale=0.7]
+
+\draw[save path=\rec] (-5,-3) rectangle (5,3) coordinate (R);
+
+\path[save path=\ca] (-1.3,0) coordinate (A) circle[radius=2.3];
+\path[save path=\cb] (+1.3,0) coordinate (B) circle[radius=2.3];
+
+\fill[use path=\ca,fill=black!10!white];
+\fill[use path=\cb,fill=white];
+
+\draw[use path=\ca]; 
+\draw[use path=\cb];
+
+\draw[use path=\rec];
+
+\path (A) node[left=0.5cm]  {$A$};
+\path (B) node[right=0.5cm] {$B$};
+
+\path (R) node[below left] {$E$};
+
+\end{tikzpicture}
+\end{document}

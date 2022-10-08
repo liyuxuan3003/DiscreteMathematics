@@ -1,0 +1,168 @@
+\section{有序对与集合的笛卡尔积}
+
+\subsection{有序对的定义}
+\begin{BoxDefinition}[有序对]
+    由两个元素$x$和$y$按一定顺序拍了的二元组，称作\uwave{有序对}或\uwave{序偶}，记作
+    \begin{Equation}
+        \<x,y>
+    \end{Equation}
+    其中，称$x$是它的\uwave{第一元素}，称$y$是它的\uwave{第二元素}。
+\end{BoxDefinition}
+在平面直角坐标系中的坐标就可以视为有序对，例如
+\begin{Equation}*
+    \<0,0>\qquad \<1,0>\qquad \<1,2>
+\end{Equation}
+通常来说有序对具有以下特征
+\begin{enumerate}
+    \item 有序对的顺序是不可以随意交换的，当$x\neq y$时通常有$\<x,y>\neq\<y,x>$。
+    \item 有序对相等$\<x_1,y_1>=\<x_2,y_2>$的充分必要条件是$(x_1=x_2)\con (y_1=y_2)$。
+\end{enumerate}
+由此可见有序对$\<x,y>$强调$x$与$y$的有序性，而相比之下集合$\qty{x,y}$中的$x$和$y$是无序的。
+
+\xref{def:有序对}中给出的是有序$2$元组，实际问题中还可能用到有序$3$元组或有序$4$元组，或更一般的说，有序$n$元组，有序$n$元组被定义为低其一元的有序组和一个元素组成的有序对
+\begin{Equation}
+    \<x_1,x_2,\cdots,x_n>=
+    \<\<x_1,x_2,\cdots,x_{n-1}>,x_n>
+\end{Equation}
+特别注意顺序，元素应放在有序组的后面，注意到$\<x_1,\<x_2,\cdots,x_{n-1},x_n>>\neq \<x_1,x_2,\cdots,x_n>$。
+
+有序$n$元组的一个实际例子是\uwave{关系数据库}，在关系数据库中，数据都是按照表来组成，每个表都包含若干记录，例如$\<\text{学号},\text{姓名},\text{学院},\text{专业}>$就是由四个字段构成的学生信息的记录，我们可以将其视为一个有序$4$元组，而在该表中的所有记录的就构成了一个有序$4$元组的集合。
+
+\subsection{笛卡尔积的定义}
+至此，我们已经定义了有序对的概念，但就如上面关系数据库的例子，我们很关心\textbf{有序对构成的集合}，我们愿意将这种集合视为两个集合的某种运算结果，这就是下面要介绍的笛卡尔积。
+\begin{BoxDefinition}[笛卡尔积]
+    设$A,B$为集合，以$A$中元素为第一元素，以$B$中元素为第二元素，构成有序对，定义所有这样的有序对组成的集合为$A$和$B$的\uwave{笛卡尔积}，记作$A\times B$，符号化为
+    \begin{Equation}&[]
+        A\times B=\qty{\<x,y>\mid x\in A\con y\in B}
+    \end{Equation}
+\end{BoxDefinition}
+例如$A=\qty{\phi,\psi},B=\qty{x,y,z}$，则有
+\begin{Gather}[6pt]
+    A\times B=\qty{
+        \<\phi,0>,
+        \<\phi,1>,
+        \<\phi,2>,
+        \<\psi,0>,
+        \<\psi,1>,
+        \<\psi,2>
+    }\\
+    B\times A=\qty{
+        \<0,\phi>,
+        \<0,\psi>,
+        \<1,\phi>,
+        \<1,\psi>,
+        \<2,\phi>,
+        \<2,\psi>
+    }
+\end{Gather}
+很显然，若$A$有$m$个元素，而$B$中有$n$个元素，那么$A\times B$和$B\times A$中均有$mn$个元素。
+
+根据\fancyref{def:笛卡尔积}和逻辑演算的知识可以看出
+\begin{Equation}
+    \qquad\qquad
+    \<x,y>\in A\times B\iffx
+    (x\in A)\con (y\in B)\qquad
+    \<x,y>\notin A\times B\iffx
+    (x\notin A)\dis (y\notin B)
+    \qquad\qquad
+\end{Equation}
+
+\subsection{笛卡尔积的性质}
+\begin{BoxProperty}[笛卡尔积的空集性质]
+    若$A,B$中有一个空集，它们的笛卡尔积也是空集，即
+    \begin{Equation}
+        A\times\empty=\empty\times B=\empty
+    \end{Equation}
+\end{BoxProperty}
+\begin{BoxProperty}[笛卡尔积的非交换性]
+    当$A,B$都不是空集且$A\neq B$时，有
+    \begin{Equation}
+        A\times B\neq B\times A
+    \end{Equation}
+    该性质表明，笛卡尔积不适合交换律。
+\end{BoxProperty}
+\begin{BoxProperty}[笛卡尔积的非结合性]
+    当$A,B,C$都不是空集时，有
+    \begin{Equation}
+        A\times(B\times C)\neq (A\times B)\times C
+    \end{Equation}
+    该性质表明，笛卡尔积不适合结合律。
+\end{BoxProperty}
+\begin{Proof}
+    我们来简单的解释一下为何会如此，因为，若设$x\in A,y\in B,z\in X$，则
+    \begin{Equation}
+        \<x,\<y,z>>\in A\times (B\times C)
+        \qquad
+        \<\<x,y>,z>\in(A\times B)\times C
+    \end{Equation}
+    而很明显
+    \begin{Equation}
+        \<x,\<y,z>>\neq \<\<x,y>,z>
+    \end{Equation}
+    因此笛卡尔积不适用结合律的根本原因是，结合前后产生的集合元素的类型就完全不同。
+\end{Proof}
+笛卡尔积是集合的运算，因此我们也可以讨论笛卡尔积和交集和并集的关系。
+\begin{BoxProperty}[笛卡尔积对交集的分配律]
+    笛卡尔积对交运算具有分配律
+    \begin{Equation}&[]
+        A\times(B\cap C)=(A\times B)\cap(A\times C)
+    \end{Equation}
+\end{BoxProperty}
+\begin{Proof}
+    对于任意的$\<x,y>$
+    \begin{Align}*
+        &\<x,y>\in A\times (B\cap C)\\
+        \xeq&(x\in A)\con(y\in B\cap C)&&\text{\small 笛卡尔积的定义}\\
+        \xeq&(x\in A)\con(y\in B\con y\in C)&&\text{\small 交集的定义}\\
+        \xeq&(x\in A\con x\in A)\con(y\in B\con y\in C)&&\text{\small 合取等幂律}\\
+        \xeq&x\in A\con x\in A\con y\in B\con y\in C&&\text{\small 合取结合律}\\
+        \xeq&x\in A\con y\in B\con x\in A\con  y\in C&&\text{\small 合取交换律}\\
+        \xeq&(x\in A\con y\in B)\con (x\in A\con  y\in C)&&\text{\small 合取结合律}\\
+        \xeq&(\<x,y>\in A\times B)\con(\<x,y>\in A\times C)&&\text{\small 笛卡尔积的定义}\\
+        \xeq&\<x,y>\in(A\times B)\cap (A\times C)&&\text{\small 交集的定义}
+    \end{Align}
+    因此根据\fancyref{def:相等}
+    \begin{Equation}*
+        A\times(B\cap C)=(A\times B)\cap(A\times C)\qedhere
+    \end{Equation}
+\end{Proof}
+
+\begin{BoxProperty}[笛卡尔积对交集的分配律]
+    笛卡尔积对并运算具有分配律
+    \begin{Equation}&[]
+        A\times(B\cup C)=(A\times B)\cup(A\times C)
+    \end{Equation}
+\end{BoxProperty}
+
+\begin{Proof}
+    对于任意的$\<x,y>$
+    \begin{Align}*
+        &\<x,y>\in A\times (B\cup C)\\
+        \xeq&(x\in A)\con(y\in B\cup C)&&\text{\small 笛卡尔积的定义}\\
+        \xeq&(x\in A)\con(y\in B\dis y\in C)&&\text{\small 并集的定义}\\
+        \xeq&(x\in A\con y\in B)\dis (x\in A\con  y\in C)&&\text{\small 合取对析取的分配}\\
+        \xeq&(\<x,y>\in A\times B)\dis(\<x,y>\in A\times C)&&\text{\small 笛卡尔积的定义}\\
+        \xeq&\<x,y>\in(A\times B)\cup (A\times C)&&\text{\small 并集的定义}
+    \end{Align}
+    因此根据\fancyref{def:相等}
+    \begin{Equation}*
+        A\times(B\cup C)=(A\times B)\cup(A\times C)\qedhere
+    \end{Equation}
+\end{Proof}
+上述两条性质讨论的实际都是左分配律，而相应的右分配律也是成立的，这里不再赘述。
+
+\subsection{高阶笛卡尔积}
+以上讨论的都是$2$阶笛卡尔积，它是有序$2$元组的集合，下面推广至$n$阶笛卡尔积。
+
+\begin{BoxDefinition}[高阶笛卡尔积]
+    设$A_1,A_2,\cdots,A_n$是集合，定义它们的$n$阶笛卡尔为
+    \begin{Equation}
+        A_1\times A_2\times\cdots\times A_n=
+        \qty{\<x_1,x_2,\cdots,x_n>\left|\bigwedge_{i=1}^{n}x_i\in A_i\right.}
+    \end{Equation}
+    当$A_1=A_2=\cdots=A_n=A$时，笛卡尔积也可以简记为以下的幂形式
+    \begin{Equation}
+        A^n=A\times A\times\cdots\times A
+    \end{Equation}
+\end{BoxDefinition}
+

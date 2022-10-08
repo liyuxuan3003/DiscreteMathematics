@@ -1,0 +1,137 @@
+\section{集合的基本运算}
+集合间也可以定义运算，集合最基本的“交”和“并”就来自逻辑的“合取”和“析取”。
+\begin{BoxDefinition}[交运算]
+    设$A$和$B$为集合，使用合取定义两者的\uwave{交集}
+    \begin{Equation}
+        A\cap B=\qty{x\mid x\in A\con x\in B}
+    \end{Equation}
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[并运算]
+    设$A$和$B$为集合，使用析取定义两者的\uwave{并集}
+    \begin{Equation}
+        A\cup B=\qty{x\mid x\in A\dis x\in B}
+    \end{Equation}
+\end{BoxDefinition}
+
+特别的，如果两个集合的交集为空，即$A\cup B=\empty$，那么就称$A,B$是\uwave{不交}的。
+
+集合间的交集运算和并集运算对于$n$个集合，有以下类似累加和累乘的简记符号
+\begin{Equation}
+    \bigcap_{i=1}^nA_i=A_1\cap A_2\cap\cdots\cap A_n\qquad
+    \bigcup_{i=1}^nA_i=A_1\cup A_2\cup\cdots\cup A_n
+\end{Equation}
+集合中也有类似逻辑中的“否定”的概念，称为补集。所谓补集，其蕴含的是“集合之外的元素构成的集合”的含义，但取决于集合之外是否有限定范围，还分为相对补和绝对补两类。
+\begin{BoxDefinition}[相对补集]
+    设$A$和$B$为集合，定义$A$对$B$的\uwave{相对补集}
+    \begin{Equation}
+        B-A=\qty{x\mid x\notin A \con x\in B}
+    \end{Equation}
+\end{BoxDefinition}
+相对补集$B-A$可以解释为“\empx{集合$B$减去集合$A$的元素}”，这有助于书写顺序的记忆，而在另一方面其也可以表示“\empx{集合$B$中不属于$A$的元素}”的含义，因此称为$A$对$B$的补集。
+\begin{BoxDefinition}[绝对补集]
+    设$A$为集合，定义$A$的\uwave{绝对补集}
+    \begin{Equation}
+        \sim A=\qty{x\mid x\notin A}
+    \end{Equation}
+\end{BoxDefinition}
+绝对补集实质是对全集的相对补集，即
+\begin{Equation}*
+    \sim A=E-A=\qty{x\mid x\notin A \con x\in E}
+\end{Equation}
+只不过由于任何元素都是全集中的元素，因此$x\in E$恒真，上式就可以简化为
+\begin{Equation}*
+    \sim A=\qty{x\mid x\notin A}
+\end{Equation}
+绝对补集$\sim A$可以比较形象的表述为“\empx{集合$A$之外的元素}”，这里的外是指全集。
+
+\begin{BoxDefinition}[对称差集]
+    设$A$和$B$为集合，定义$A$与$B$彼此的相对补集之并，为两者的\uwave{对称差集}
+    \begin{Equation}
+        A\oplus B=(A-B)\cap(B-A)
+    \end{Equation}
+    或者可以等价的定义为$A$与$B$的并集减去$A$与$B$的交集
+    \begin{Equation}
+        A\oplus B=(A\cup B)-(A\cap B)
+    \end{Equation}
+\end{BoxDefinition}
+集合之间的相互运算可以通过\uwave{文氏图}表述，首先画一个矩形表述全集$E$，其次在矩形内画两个圆表示集合$A,B$，除非已知集合是不交的，这些圆应该呈现出一般的相交关系，从而我们就通过将相应区域标上阴影的方式来表示两个集合运算后产生的新集合的范围，如\xref{tab:文氏图}所示。
+
+\begin{Table}[文氏图]{|c|c|c|}
+    交集$A\cap B$&并集$A\cup B$&绝对补集$~A$\\
+    \hlinelig
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.6]{build/Chapter03B_01.fig.pdf}}&
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.6]{build/Chapter03B_02.fig.pdf}}&
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.6]{build/Chapter03B_03.fig.pdf}}\\
+    \hlinemid
+    对称差集$A\oplus B$&相对补集$A-B$&相对补集$B-A$\\
+    \hlinelig
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.6]{build/Chapter03B_06.fig.pdf}}&
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.6]{build/Chapter03B_04.fig.pdf}}&
+    \xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.6]{build/Chapter03B_05.fig.pdf}}\\
+\end{Table}
+
+\subsection{集合的运算律}
+集合的运算完全来自逻辑，因此集合的运算律与逻辑的运算律\xref{tab:常用的等值式}几乎是完全相似的。
+\begin{TableLong}[集合的运算律]
+{l>{$}r<{$}@{\hspace{0.5em}$=$\hspace{0.5em}}>{$}l<{$}lc}
+<名称&\mc{2}(c){等值式}&说明&序号\\>
+\mr{2}{双重否定律}
+&\sim(\sim A)&A&补集之补集仍为自身&01\\
+&B-(B-A)&A&补集之补集仍为自身&02\\
+\mr{3}{等幂律}
+&A\cap A&A&与自身的交集仍为自身&03\\
+&A\cup A&A&与自身的并集仍为自身&04\\
+&A\oplus A&\empty&与自身的对称差集为空集&05\\
+\mr{3}{交换律}
+&A\cap B&B\cap A&交集满足交换律&06\\
+&A\cup B&B\cup A&并集满足交换律&07\\
+&A\oplus B&B\oplus A&对称差集满足交换律&08\\
+\mr{3}{结合律}
+&A\cap(B\cap C)&(A\cap B)\cap C&交集满足结合律&09\\
+&A\cup(B\cup C)&(A\cup B)\cup C&并集满足结合律&10\\
+&A\oplus(B\oplus C)&(A\oplus B)\oplus C&对称差集满足结合律&11\\
+\mr{2}{分配律}
+&A\cap(B\cup C)&(A\cap B)\cup(A\cap C)&交集满足对并集的分配律&12\\
+&A\cup(B\cap C)&(A\cup B)\cap(A\cup C)&并集满足对交集的分配律&13\\
+\mr{4}{德·摩根定律}
+&\sim(A\cap B)&(\sim A)\cup(\sim B)&交集的补集即各自补集的并集&14\\
+&\sim(A\cup B)&(\sim A)\cap(\sim B)&并集的补集即各自补集的交集&15\\
+&C-(A\cap B)&(C-A)\cup(C-B)&交集的补集即各自补集的并集&16\\
+&C-(A\cup B)&(C-A)\cap(C-B)&并集的补集即各自补集的交集&17\\
+\mr{2}{吸收律}
+&A\cap(A\cup B)&A&交集后与自身之并集仍为自身&18\\
+&A\cup(A\cap B)&A&并集后与自身之交集仍为自身&19\\
+\mr{2}{绝对补集}
+&\sim A&E\oplus A&绝对补集是与全集的对称差集&20\\
+&\sim A&E-A&绝对补集是对全集的相对补集&21\\
+\mr{2}{对称差集}
+&A\oplus B&(A-B)\cup(B-A)&对称差集是彼此相对补集之并&22\\
+&A\oplus B&(A\cup B)-(B\cap A)&对称差集是并集减交集&23\\
+相对补集
+&A-B&A\cap(\sim B)&相对补集是绝对补集与范围之交&24\\
+\mr{2}{零律}
+&A\cap \empty&\empty&与空集之交集仍为空集&25\\
+&A\cup E&E&与全集之并集仍为全集&26\\
+\mr{3}{同一律}
+&A\cap E&A&与全集之交集为自身&27\\
+&A\cup \empty&A&与空集之并集为自身&28\\
+&A\oplus \empty&A&与空集之对称差集为自身&29\\
+矛盾律
+&A\cap(\sim A)&\empty&与自身补集之交集为空集&30\\
+排中律
+&A\cup(\sim A)&E&与自身补集之并集为全集&31\\
+\end{TableLong}
+集合运算律的证明大致都遵循以下思路，欲证$P=Q$，即证
+\begin{Equation}
+    (P\subseteq Q)\con (Q\subseteq P)
+\end{Equation}
+根据\fancyref{def:包含}，这相当于
+\begin{Equation}
+    \forall x(x\in P\imp x\in Q)\con \forall x(x\in Q\imp x\in P)
+\end{Equation}
+根据蕴含式和等价式的关系
+\begin{Equation}
+    \forall x(x\in P\iffx x\in Q)
+\end{Equation}
+这样就把集合运算律的证明转化为了逻辑的等值演算问题。

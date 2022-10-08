@@ -1,0 +1,142 @@
+\section{二元关系的运算}
+
+\subsection{二元关系运算的定义}
+设$R$是在$A\times B$上定义的关系，但是一般来说，并非$A$和$B$中的所有元素都会出现在二元关系关系$R$的有序对$\<x,y>$中，就关系矩阵而言，即某一行或某一列的元素全为零。那对我们来说，我们其实只关心那些真正参与到二元关系$R$中的$A$和$B$的元素，而这些元素就构成了集合$A$和集合$B$的子集，这就是所谓定义域和值域的概念，下面我们给出正式的定义。
+
+\begin{BoxDefinition}[二元关系的域]*
+    定义二元关系$R$中所有有序对的第一元素构成的集合，为其\uwave{定义域}
+    \begin{Equation}&[定义域]
+        \dom R=\qty{x\mid\exists y(\<x,y>\in R)}
+    \end{Equation} 
+    定义二元关系$R$中所有有序对的第二元素构成的集合，为其\uwave{值域}
+    \begin{Equation}&[值域]
+        \ran R=\qty{y\mid\exists x(\<x,y>\in R)}
+    \end{Equation}
+    定义定义域和值域的并集，为其\uwave{域}
+    \begin{Equation}&[域]
+        \fld R=\dom R\cup \ran R
+    \end{Equation}
+\end{BoxDefinition}
+实际上这里求关系的定义域、值域、域的过程，也可以视为对关系的运算，只不过这种运算是以“关系”为运算对象，而以“集合”为运算结果罢了。除此之外，关系还有以下的运算。
+
+\begin{BoxDefinition}[二元关系的逆]
+    设$F$为二元关系，定义$F$的\uwave{逆}为
+    \begin{Equation}
+        F^{-1}=\qty{\<x,y>\mid\<y,x>\in F}
+    \end{Equation}
+\end{BoxDefinition}
+\begin{BoxDefinition}[二元关系的复合]
+    设$F,G$为二元关系，定义$F,G$的\uwave{复合}为\footnote[2]{这里定义的复合称为\uwave{左复合}，还有一种相反的定义称为\uwave{右复合}，两者的结果不同，但都是合理的。}
+    \begin{Equation}
+        F\circ G=\qty{\<x,y>\mid\exists z\qty(\<x,z>\in F\con \<z,y>\in G)}
+    \end{Equation}
+\end{BoxDefinition}
+二元关系的逆和复合的运算结果都是关系，这两种运算与矩阵的运算有明确的对应关系
+\begin{itemize}
+    \item 求二元关系的逆$F^{-1}$，相当于将二元关系对应的关系矩阵转置$F^{T}$。
+    \item 求二元关系的复合$F\circ G$，相当于将二元关系对应的关系矩阵相乘$FG$。
+\end{itemize}
+当然我们知道，矩阵相乘$FG$是有条件的，只有当$F$的列数等同于$G$的行数时才可以定义矩阵乘积，假如说$F,G$是分别定义在$A\times B$和$B\times C$上的关系，那么这种相乘总是可以进行的。但如果说两者的中间集合不相同，那么，我们就首先需要将两者的中间集合扩充为两者的并集，从关系矩阵而言就是要在$F$和$G$种分别补充列和行，这样之后才能作矩阵相乘。
+
+\begin{BoxDefinition}[二元关系的限制]
+    设$F$为二元关系，而$A$为集合，定义$F$在$A$上的\uwave{限制}为
+    \begin{Equation}
+        F\upharpoonright A=\qty{\<x,y>\mid\<x,y>\in F\con x\in A}
+    \end{Equation}
+\end{BoxDefinition}
+二元关系的限制的运算结果也是集合，它的意义是，如果将关系$R$的定义域由$\dom R$收缩至集合$A$以内，此时产生的新的二元关系就记作$F\upharpoonright A$。我们知道限制$F\upharpoonright A$的定义域显然就是$\dom(F\upharpoonright A)=A$了，但是它的值域$\ran(F\upharpoonright A)$是什么呢？我们称之为$A$在$F$下的像。
+\begin{BoxDefinition}[二元关系的像]
+    设$F$为二元关系，而$A$为集合，定义$A$在$F$下的\uwave{像}为
+    \begin{Equation}
+        F[A]=\ran(F\upharpoonright A)
+    \end{Equation}
+\end{BoxDefinition}
+
+\subsection{二元关系运算的性质}
+\begin{BoxProperty}[逆的性质]
+    二元关系$F$的逆的逆仍为$F$自身
+    \begin{Equation}
+        (F^{-1})^{-1}=F
+    \end{Equation}
+    二元关系$F$的逆的定义域和值域满足
+    \begin{Equation}
+        \dom F^{-1}=\ran F\qquad
+        \ran F^{-1}=\dom F
+    \end{Equation}
+    即，$F^{-1}$的定义域是原先$F$的值域，$F^{-1}$的值域是原先$F$的定义域。
+\end{BoxProperty}
+\begin{Proof}
+    这是显然的，证明从略。
+\end{Proof}
+
+\begin{BoxProperty}[逆对复合的分配律]
+    二元关系复合$F\circ G$的逆满足
+    \begin{Equation}&[]
+        (F\circ G)^{-1}=G^{-1}F^{-1}
+    \end{Equation}
+    即，各自逆以相反顺序复合。
+\end{BoxProperty}
+\begin{Proof}
+    对于任意的$\<x,y>$
+    \begin{Align}*
+        &\<x,y>\in(F\circ G)^{-1}\\
+        \xeq&\<y,x>\in(F\circ G)&&\text{\small 逆的定义}\\
+        \xeq&\exists z(\<x,z>\in F\con\<z,y>\in G)&&\text{\small 复合的定义}\\
+        \xeq&\exists z(\<z,x>\in F^{-1}\con\<y,z>\in G^{-1})&&\text{\small 逆的定义}\\
+        \xeq&\exists z(\<y,z>\in G^{-1}\con\<z,x>\in F^{-1})&&\text{\small 合取交换律}\\
+        \xeq&\<y,x>\in G^{-1}\circ F^{-1}&&\text{\small 复合的定义}
+    \end{Align}
+    因此根据\fancyref{def:相等}
+    \begin{Equation}*
+        (F\circ G)^{-1}=G^{-1}F^{-1}\qedhere
+    \end{Equation}
+\end{Proof}
+\xref{ppt:逆对复合的分配律}从关系矩阵角度理解是显然的，因为线性代数告诉我们$(FG)^T=G^{T}F^{T}$。
+
+\begin{BoxProperty}[复合的结合律]
+    二元关系的复合满足结合律
+    \begin{Equation}&[]
+        (F\circ G)\circ H=F\circ (G\circ H)
+    \end{Equation}
+\end{BoxProperty}
+\begin{Proof}
+    对于任意的$\<x,y>$
+    \begin{Align}*
+        &\<x,y>\in(F\circ G)\circ H\\
+        \xeq&\<x,y>\in\exists z(\<x,z>\in F\circ G\con\<z,y>\in H)&&\text{\small 复合的定义}\\
+        \xeq&\<x,y>\in\exists w\exists z(\<x,w>\in F\con\<w,z>\in G\con\<z,y>\in H)&&\text{\small 复合的定义}\\
+        \xeq&\<x,y>\in\exists w\exists z(\<x,w>\in F\con(\<w,z>\in G\con\<z,y>\in H))&&\text{\small 合取结合律}\\
+        \xeq&\<x,y>\in\exists w(\<x,w>\in F\con\<w,y>\in G\circ H)&&\text{\small 复合的定义}\\
+        \xeq&\<x,y>\in F\circ(G\circ H)&&\text{\small 复合的定义}
+    \end{Align}
+    因此根据\fancyref{def:相等}
+    \begin{Equation}*
+        (F\circ G)\circ H=F\circ (G\circ H)\qedhere
+    \end{Equation}
+\end{Proof}
+
+\subsection{二元关系的幂运算}
+如果$R$是定义在$A$上的关系，那么$R\circ R$可以简记为$R^2$，而一般的可以定义$R^n$。
+\begin{BoxDefinition}[二元关系的幂运算]
+    设$R$为$A$上的关系，而$n$为自然数，规定$R$的$n$次\uwave{幂}为
+    \begin{Gather}
+        R^0=\qty{\<x,x>\mid x\in A}\\
+        R^n=R^{n-1}\circ R ,\quad n\geq 1
+    \end{Gather}
+\end{BoxDefinition}
+根据\fancyref{def:二元关系的幂运算}容易看出
+\begin{Equation}
+    R^0=I_A\qquad R^1=R
+\end{Equation}
+二元关系的幂运算有一个重要的性质，若存在$p,q$使得$R^p=R^q$，那么将有$R^{p+r}=R^{q+r}$，这里$r$是任意自然数。这就是说这种情况下，\empx{二元关系的所有此幂将会形成一个拟周期的结构}。
+
+\begin{BoxProperty}[二元关系的幂运算性质]
+    设$R$为$A$的关系，而$m,n$为自然数，则
+    \begin{Gather}
+        R^m\circ R^n=R^{m+n}\\
+        (R^m)^n=R^{mn}
+    \end{Gather}
+\end{BoxProperty}
+\begin{Proof}
+    由数学归纳法很容易证明，此处从略。
+\end{Proof}
