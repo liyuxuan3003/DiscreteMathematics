@@ -1,0 +1,22 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\tikzset{edg/.style={gray}}
+
+\draw[ultra thin,gray] (-2.5,-0.6) rectangle (2.5,0.6);
+
+\path
+    (+2,0) node[point,name=vp,label=above:$v_p\vphantom{v_p}$]{}
+    (-2,0) node[point,name=vr,label=above:$v_r\vphantom{v_p}$]{}
+    (0,0) node[point,name=vs,label=above:$v_s\vphantom{v_p}$] {};
+
+\begin{scope}[decoration={markings,
+    mark=at position 0.5 with {\arrow{latex}}}] 
+    \draw[edg] (vr)--(vs);
+    \draw[edg] (vs)--(vp);
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,199 @@
+\section{图的矩阵表示}
+我们说，图是顶点集和边集构成的有序对$G=\<V,E>$，这是数学上的定义，但是，如果我们希望用计算机处理图，就必须要将图的结构用计算机可以接受的形式表示，或者说，需要将图用矩阵表示。本节我们将探讨如何用两种不同的矩阵，关系矩阵和邻接矩阵来表示并分析图。
+
+本节的有关有向图和无向图的示例，均采用\xref{fig:图的示例}给出的两张图。
+\begin{Figure}[图的示例]
+    \begin{FigureSub}[无向图的示例]
+        \hspace{0.8cm}
+        \includegraphics{build/Chapter05D_01.fig.pdf}
+    \end{FigureSub}
+    \hspace{0.5cm}
+    \begin{FigureSub}[有向图的示例]
+        \hspace{0.8cm}
+        \includegraphics{build/Chapter05D_02.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+\subsection{关联矩阵}
+所谓\uwave{关联矩阵}，其就是通过边和节点间的关联次数来表示矩阵的结构。
+
+\begin{BoxDefinition}[无向图的关联矩阵]
+    设无向图$G=\<V,E>$，$V=\qty{v_1,v_2,\cdots,v_n}$，$E=\qty{e_1,e_2,\cdots,e_m}$
+    
+    设$M(G)=(m_{ij})_{n\times m}$为无向图$G$的关联矩阵，其中
+    \begin{Equation}
+        m_{ij}=\begin{cases}
+            0,&\text{$v_i$与$e_j$不关联}\\
+            1,&\text{$v_i$是边$e_j$的端点}\\
+            2,&\text{$v_i$是环$e_j$的端点}
+        \end{cases}
+    \end{Equation}
+    或者，概括的说，$m_{ij}$表示顶点$v_i$与边$e_j$的关联次数。
+\end{BoxDefinition}
+例如对于\xref{fig:无向图的示例}，它的关联矩阵就应当表示为
+\begin{Equation}[无向图的关联矩阵]
+    M(G)=
+    \begin{pNiceMatrix}[first-row,first-col]
+            &e_1&e_2&e_3&e_4&e_5&e_6\\
+        v_1 &1  &1  &1  &1  &0  &0  \\
+        v_2 &1  &1  &0  &0  &1  &2  \\
+        v_3 &0  &0  &1  &0  &0  &0  \\
+        v_4 &0  &0  &0  &1  &1  &0  \\
+    \end{pNiceMatrix}
+\end{Equation}
+
+这里我们可以看到，在关系矩阵中
+\begin{itemize}
+    \item 关系矩阵的行，代表图中的每一个节点。
+    \item 关系矩阵的列，代表途中的每一条边。
+\end{itemize}
+基于此，下面列出的这些无向图的关联矩阵的性质就很容易理解了。
+
+\begin{BoxProperty}[无向图的关联矩阵的列性质]
+    在无向图中取得一列$j$，将列元素$m_{1j}\sim m_{nj}$求和的结果为
+    \begin{Equation}
+        \Sum[i=1][n]m_{ij}=2\qquad j=1,2,\cdots,m
+    \end{Equation}
+    这表示无向图的任意一条边$v_j$与节点的总关联次数为$2$，因为边只有两个端点。
+\end{BoxProperty}
+\begin{BoxProperty}[无向图的关联矩阵的列性质]
+    在无向图中取得一行$i$，将行元素$m_{i1}\sim m_{im}$求和的结果为
+    \begin{Equation}
+        \Sum[j=1][m]m_{ij}=d(v_i)\qquad i=1,2,\cdots,n
+    \end{Equation}
+    这表示无向图的任意一个顶点$e_i$与各个边的总关联次数为其度$d(v_i)$。
+\end{BoxProperty}
+\begin{BoxProperty}[无向图的关联矩阵的元素和]
+    在无向图的关联矩阵中的全体元素求和的结果为
+    \begin{Equation}
+        \Sum[i=1][n]\Sum[j=1][m]m_{ij}=2m
+    \end{Equation}
+    这表示图给出的总关联次数就是边数$m$的两倍$2m$。
+\end{BoxProperty}
+另外，还有一些特征可以从无向图的关联矩阵中求出
+\begin{itemize}
+    \item 若$e_{j_1}$和$e_{j_2}$是平行边，则关联矩阵的第$j_1,j_2$列相同，例如\xrefeq{无向图的关联矩阵}的$e_1,e_2$。
+    \item 若$e_{j}$是环，那么关联矩阵的第$j$列的某一元素为$2$，例如\xrefeq{无向图的关联矩阵}的$e_6$。
+    \item 若$v_{i}$为孤立点，则关联矩阵的第$i$行应全为零。
+\end{itemize}
+实际上，关联矩阵不仅可以定义在无向图上，也可以相似的适用于无环有向图。
+\begin{BoxDefinition}[无环有向图的关联矩阵]
+    设无环有向图$D=\<V,E>$，$V=\qty{v_1,v_2,\cdots,v_n}$，$E=\qty{e_1,e_2,\cdots,e_m}$
+
+    设$M(D)=(m_{ij})_{n\times m}$为有向图$D$的关联矩阵，其中
+    \begin{Equation}
+        m_{ij}=
+        \begin{cases}
+            0,&\text{$v_i$与$e_j$不关联}\\
+            1,&\text{$v_i$是$e_j$的起点}\\
+            -1,&\text{$v_i$是$e_j$的终点}
+        \end{cases}
+    \end{Equation}
+\end{BoxDefinition}
+
+例如对于\xref{fig:有向图的示例}，如果不计$e_6$的环，它的关联矩阵就应当表示为
+\begin{Equation}
+    M(D)=
+    \begin{pNiceMatrix}[first-row,first-col]
+            &e_1&e_2&e_3&e_4&e_5\\
+        v_1 &1  &-1 &-1 &1  &0  \\
+        v_2 &1  &-1 &0  &0  &-1 \\
+        v_3 &0  &0  &1  &0  &0  \\
+        v_4 &0  &0  &0  &-1 &1  \\
+    \end{pNiceMatrix}
+\end{Equation}
+很容易理解，无环有向图的关联矩阵将有以下性质
+\begin{itemize}
+    \item 表征边的每一列恰好有且仅有一个$1$和$-1$，因为每条有向边只有一个起点和终点，故
+    \begin{Equation}
+        \Sum[i=1][n]m_{ij}=0\quad (j=1,2,\cdots m)\qquad \Sum[i=1][n]\Sum[j=1][m]m_{ij}=0
+    \end{Equation}
+    \item 表征起点的$1$的数目等同于表征终点$-1$的数目，也等同于边数$m$。
+    \item 第$i$行的$+1$的个数等于节点$v_i$的出度$d^{+}(v_i)$。
+    \item 第$i$行的$-1$的个数等于节点$v_i$的入度$d^{-}(v_i)$。
+\end{itemize}
+
+\subsection{邻接矩阵}
+关联矩阵的表示是可行的，但是有一些问题，首先对于有向图中的环它无法恰当的表示，其次是它的规模是$n\times m$，也就是节点数乘以边数，这在边数较少，即\uwave{稀疏图}中是较为划算的，但是，这在边数较多（$m>n$），即\uwave{稠密图}中就要占用相当可观的存储空间了，因此我们需作出优化，这就引出了\uwave{邻接矩阵}的想法，它的行和列表示的都是节点，规模是$n\times n$，而矩阵元素表示的是其所在行列的节点间的邻接关系，确切的说，是由行节点至列节点的有向边的数目。
+
+\begin{BoxDefinition}[有向图的邻接矩阵]
+    设有向图$D=\<V,E>$，$V=\qty{v_1,v_2,\cdots,v_n}$，$E=\qty{e_1,e_2,\cdots,e_m}$
+
+    设$A(D)=(a_{ij})_{n\times n}$为有向图$D$的邻接矩阵，其中
+    \begin{Equation}
+        a_{ij}=\text{顶点$v_i$邻接到顶点$v_j$的边的条数}
+    \end{Equation}
+    特别的，当$i=j$时的主对角元素就代表顶点到自己的边数，即该顶点上的环数。
+\end{BoxDefinition}
+例如对于\xref{fig:有向图的示例}，它的邻接矩阵就应当表示为
+\begin{Equation}
+    A(D)=
+    \begin{pNiceMatrix}[first-col,first-row]
+            &v_1&v_2&v_3&v_4\\
+        v_1 &0  &2  &0  &1  \\
+        v_2 &0  &1  &0  &0  \\
+        v_3 &1  &0  &0  &0  \\
+        v_4 &0  &1  &0  &0  \\
+    \end{pNiceMatrix}
+\end{Equation}
+
+\begin{BoxProperty}[有向图的邻接矩阵的行性质]
+    对于邻接矩阵中任意的一行$i$，其行元素的和满足
+    \begin{Equation}
+        \Sum[j=1][n]a_{ij}=d^{+}(v_i)\qquad i=1,2,\cdots,n
+    \end{Equation}
+    因为第$i$行元素的和代表的是顶点$v_i$通向其他点的边数之和，即$v_i$的出度$d^{+}(v_i)$。
+\end{BoxProperty}
+\begin{BoxProperty}[有向图的邻接矩阵的列性质]
+    对于邻接矩阵中任意的一列$j$，其行元素的和满足
+    \begin{Equation}
+        \Sum[i=1][n]a_{ij}=d^{+}(v_j)\qquad j=1,2,\cdots,n
+    \end{Equation}
+    因为第$j$列元素的和代表的是其他点通向顶点$v_j$的边数之和，即$v_j$的入度$d^{-}(v_j)$。
+\end{BoxProperty}
+\begin{BoxProperty}[有向图的邻接矩阵的元素和]
+    在有向图的邻接矩阵中的全体元素求和的结果为
+    \begin{Equation}
+        \Sum[i=1][n]\Sum[j=1][m]a_{ij}=m
+    \end{Equation}
+    因为邻接矩阵中的每一个$1$就表征两个节点间的$1$条有向边，故其总和即为边数$m$。
+\end{BoxProperty}
+除此之外，由于邻接矩阵的对角元素即表示该顶点上的环数，因此对角元素的和即环的数目。
+
+那么我们应当如何使用邻接矩阵呢？且看下面的定理。
+\begin{BoxTheorem}[有向图的通路数]
+    若记$A$为$n$阶有向图$D=\<V,E>$的邻接矩阵，
+    
+    那么$A^l(l\geq 1)$中元素$a_{ij}^{(l)}$即$D$中$v_i$至$v_j$长度为$l$的通路数，而
+    \begin{Equation}
+        \Sum[i=1][n]\Sum[j=1][n]a_{ij}^{(l)}
+    \end{Equation}
+    即表示$D$中任意两个顶点间长度为$l$的通路总数。
+\end{BoxTheorem}
+\fancyref{thm:有向图的通路数}的一个推论是，如果记$B$
+\begin{Equation}
+    B=A+A^2+A^3+\cdots A^l
+\end{Equation}
+那么$B$中的元素就表示相应顶点间长度小于等于$l$的通路数目。
+
+\subsection{可达矩阵}
+\begin{BoxDefinition}[有向图的可达矩阵]
+    设有向图$D=\<V,E>$，$V=\qty{v_1,v_2,\cdots,v_n}$，$E=\qty{e_1,e_2,\cdots,e_m}$
+
+    设$P(D)=(p_{ij})_{n\times n}$为有向图$D$的可达矩阵，其中
+    \begin{Equation}
+        p_{ij}=
+        \begin{cases}
+            1,&\text{顶点$v_{i}$与顶点$v_{j}$连通}\\
+            0,&\text{顶点$v_{i}$与顶点$v_{j}$不连通}
+        \end{cases}
+    \end{Equation}
+\end{BoxDefinition}
+这里的\uwave{可达矩阵}是通过一个布尔矩阵反映节点间是否连通，而根据\xref{subsec:连通性与连通度}给出的连通的定义，顶点和顶点自身总是连通的，由此可以推定，可达矩阵在对角线上的元素值均为$1$。
+
+那么可达矩阵应当如何求出呢？诚然，观察是一个可行的方式，但是这很容易出错，而对于计算机而言，图是没有图像的，图的一切结构都在它的邻接矩阵中，因此如果我们希望通过计算机求出可达矩阵，就需要将我们的“观察”用数学式反映为某种对邻接矩阵的计算中，这其实并不困难，根据\fancyref{thm:初级通路的存在性}，如果两个顶点是连通的，那么这两个顶点间必然存在长度小于等于$n-1$的通路，故$n$阶图中令$B=A+A^2+A^3+\cdots+A^{n-1}$
+\begin{itemize}
+    \item 若顶点$v_i$与顶点$v_j$是连通的，那么必有$b_{ij}\neq 0$。
+    \item 若顶点$v_i$与顶点$v_j$并不连通，那么必有$_{ij}=0$。
+\end{itemize}
+因此，只要将$B$中的非零值改为$1$，并且将$B$的对角线元素也均该为$1$（因为顶点未必存在到自身的通路，但定义规定顶点与自身总是连通的），我们就可以计算得到可达矩阵$P$了。

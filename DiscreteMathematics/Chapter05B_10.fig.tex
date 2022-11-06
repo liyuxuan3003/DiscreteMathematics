@@ -1,0 +1,26 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\tikzset{edg/.style={gray,postaction={decorate}}}
+
+\path
+    (-30:2) node[point,name=v3,label=below right:$v_3$]{}
+    (210:2) node[point,name=v2,label=below left:$v_2$]{}
+    (90:2) node[point,name=v1,label=above:$v_1$] {};
+
+\begin{scope}[decoration={markings,
+    mark=at position 0.5 with {\arrow{latex}}}] 
+    \draw[edg] (v1) to[out=230,in=70] (v2);
+    \draw[edg] (v2) to[out=-10,in=190] (v3);
+    \draw[edg] (v3) to[out=110,in=-50] (v1);
+    \draw[edg] (v2) to[out=50,in=250] (v1);
+    \draw[edg] (v3) to[out=170,in=10] (v2);
+    \draw[edg] (v1) to[out=-70,in=130] (v3);
+\end{scope}
+
+
+
+\end{tikzpicture}
+\end{document}

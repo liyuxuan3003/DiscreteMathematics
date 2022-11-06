@@ -1,0 +1,22 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}[scale=0.75]
+
+\tikzset{edg/.style={gray}}
+
+\path
+    (0,0)  node[point,name=v1,label=left:$v_1$]{}
+    (4,0)  node[point,name=v2,label=right:$v_2$]{}
+    (0,-4) node[point,name=v3,label=left:$v_3$]{}
+    (4,-4) node[point,name=v4,label=right:$v_4$]{};
+
+\draw[edg] (v2)-- node[below]{$e_1$} (v1);
+\draw[edg] (v1) to[out=30,in=150] node[above] {$e_2$} (v2);
+\draw[edg] (v3)-- node[left] {$e_3$}(v1);
+\draw[edg] (v4)-- node[right]{$e_5$}(v2);
+\draw[edg] (v1)-- node[above right]{$e_4$}(v4);
+\draw[edg] (v2) to[out=60,in=90] ($(v2)+(1.5,0)$) node[right] {$e_6$} to[out=-90,in=-65] (v2);
+
+\end{tikzpicture}
+\end{document}

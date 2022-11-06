@@ -1,0 +1,27 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\tikzset{edg/.style={gray}}
+
+\path
+    (0,0) node[point,name=v1,label=below:$v_1$]{}
+    (1,0) node[point,name=v2,label=below:$v_2$]{}
+    (2,0) node[point,name=v3,label=below:$v_3$]{}
+    ($(2,0)+(120:1)$) node[point,name=v6,label=above:$v_6$]{}
+    ($(2,0)+(60:1)$) node[point,name=v7,label=above:$v_7$]{}
+    (3,0) node[point,name=v4,label=below:$v_4$]{}
+    (4,0) node[point,name=v5,label=below:$v_5$]{};
+
+\draw[edg] (v1)
+-- node[above] {\tiny $1$} (v2)
+-- node[above] {\tiny $2$} (v3)
+-- node[above] {\tiny $3$} (v6)
+-- node[above] {\tiny $4$} (v7)
+-- node[above] {\tiny $5$} (v3)
+-- node[above] {\tiny $6$} (v4)
+-- node[above] {\tiny $7$} (v5);
+
+\end{tikzpicture}
+\end{document}

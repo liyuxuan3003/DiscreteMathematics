@@ -1,0 +1,200 @@
+\section{图的连通性}
+
+\subsection{通路与回路}
+\begin{BoxDefinition}[通路与回路]
+    设无向图或有向图$G=\<V,E>$，对于$G$中顶点与边的交替序列
+    \begin{Equation}
+        \Gamma=v_0e_1v_1e_2v_2\cdots e_{l}v_{l}
+    \end{Equation}
+    若$\Gamma$的序列对于$\forall i,1\leq i\leq l$满足$e_{i}=(v_{i-1},v_i)$或$e_{i}=\<v_{i-1},v_i>$，即，对于$\Gamma$中的任意一条边，它总是连接其前后的两个顶点的，那么我们就称$\Gamma$为$v_0$到$v_l$的\uwave{通路}，且
+    \begin{itemize}
+        \item 称$v_0$为通路的起点。
+        \item 称$v_l$为通路的终点。
+        \item 称$l$为通路的长度（即经过的总边数）。
+    \end{itemize}
+    特别的，如果起点和终点相同，即$v_0=v_l$，那么通路$\Gamma$也称为\uwave{回路}。
+\end{BoxDefinition}
+
+通路和回路可以是极为复杂的，我们可以反复的在某条边上来回走“磨洋工”，但是我们关注两类特别的情况，\empx{无重复顶点的通路以简单通路指称}，\empx{无重复边的通路以初级通路指称}。
+
+\begin{BoxDefinition}[简单通路与简单回路]
+    若通路中所有边各异，则称为\uwave{简单通路}。
+
+    若回路中所有边各异，则称为\uwave{简单回路}。
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[初级通路与初级回路]
+    若通路中所有顶点各异，则称为\uwave{初级通路}或\uwave{路径}。
+
+    若回路中除$v_0=v_l$外的所有顶点各异，则称为\uwave{初级回路}或\uwave{圈}。
+
+    长度为奇数的圈（初级回路）称为\uwave{奇圈}。
+
+    长度为偶数的圈（初级回路）称为\uwave{偶圈}。
+\end{BoxDefinition}
+
+容易理解，“初级”是比“简单”更强的条件，“初级”可以推出“简单”但反之不成立。因为初级要求了顶点各异，如果要两次经过同一条边就势必会两次经过其端点，这就违背了初级的要求，而既然不会两次经过同一条边，就说明其是简单的。而反过来则不成立，简单不能推出初级，因为边虽然是各异的，但是边之间可以共享同一端点，仍然可能重复经过同一顶点。
+
+\begin{BoxDefinition}[初级与简单的关系]
+    初级通路和回路必然是简单通路或回路，但反之不成立。
+
+    换言之，通路或回路中，顶点各异可以推出边各异，边各异则不能推出顶点各异。
+\end{BoxDefinition}
+
+这里分别列举了“简单且初级”和“简单且非初级”的两个例子。
+\begin{Figure}[简单和初级的关系]
+    \begin{FigureSub}[简单且初级的通路]
+        \includegraphics{build/Chapter05C_01.fig.pdf}
+    \end{FigureSub}
+    \hspace{1cm}
+    \begin{FigureSub}[简单且非初级的通路]
+        \includegraphics{build/Chapter05C_02.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+
+这里列举了一些有关无重边的回路，即初级回路，即圈的结论
+\begin{itemize}
+    \item 在无向图中，长度为$1$的圈由环构成。
+    \item 在有向图中，长度为$1$的圈由环构成。
+    \item 在无向图中，长度为$2$的圈由两条平行边构成。
+    \item 在有向图中，长度为$2$的圈由两条方向相反的边构成。
+    \item 在无向简单图（禁止重边和环）中，所有圈的长度均满足$l\geq 3$。
+    \item 在有向简单图（禁止重边和环）中，所有圈的长度均满足$l\geq 2$。
+\end{itemize}
+\begin{BoxTheorem}[初级通路的存在性]
+    在$n$阶图中，若从顶点$u$到$v$存在通路，
+
+    则从顶点$u$到$v$一定存在长度小于等于$n-1$的初级通路。
+\end{BoxTheorem}
+\begin{Proof}
+    若通路中没有相同的顶点，那么其长度必然小于等于$n-1$，介于总共只有$n$个顶点。
+
+    若通路中存在相同的顶点，则不妨删去两次经过该顶点间的路径，而结果仍是顶点$u$到$v$的通路，我们重复该过程，直到通路中没有相同的顶点为止，这样就会化归到了上一种情形。
+\end{Proof}
+
+\begin{BoxTheorem}[初级回路的存在性]
+    在$n$阶图中，若从顶点$u$到自身的简单通路，
+
+    则从顶点$u$到$v$一定存在长度小于等于$n$的初级回路。\footnote[2]{据说类似可证，但为什么这里定理条件需要“简单回路”而不只是“回路”呢？}
+\end{BoxTheorem}
+
+\subsection{连通性与连通度}
+\begin{BoxDefinition}[无向图的连通]
+    若顶点$u$与$v$之间存在通路，则称$u$与$v$是\uwave{连通}的，并规定$u$与自身总是连通的。
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[连通图]
+    定义\uwave{连通图}为任意两点都连通的图，平凡图（一阶零图）是连通图。
+\end{BoxDefinition}
+
+简单的说，连通图就是任意两个点之间都可以相互到达的图，不存在孤立的点。
+
+\begin{BoxDefinition}[顶点间的短程线]
+    定义$u,v$之间的短程线，为$u$与$v$之间长度最短的通路（若$u,v$是连通的）。
+\end{BoxDefinition}
+\begin{BoxDefinition}[顶点间的距离]
+    定义$u,v$之间的距离$d(u,v)$，为$u$与$v$之间短程线的长度。
+
+    如果$u,v$不连通，则规定
+    \begin{Equation}
+        d(u,v)=\infty
+    \end{Equation}
+\end{BoxDefinition}
+关于图中两点的距离，有以下三条明显的性质
+\begin{enumerate}
+    \item 非负性，即$d(u,v)\geq 0$且$d(u,v)=0$当且仅当$u,v$为同一顶点。
+    \item 对称性，即$d(u,v)=d(v,u)$。
+    \item 三角不等式，即$d(u,v)+d(v,p)\geq d(u,p)$。
+\end{enumerate}
+
+\begin{BoxDefinition}[点的删除]
+    设无向图$G=\<V,E>$，$v\in V$，$V'\subseteq V$，定义表达式
+    \begin{Equation}
+        G-V'
+    \end{Equation}
+    表示从$G$中删除$V'$中所有顶点及其关联边，若$V'=\qty{v}$则可用$G-v$简记。
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[边的删除]
+    设无向图$G=\<V,E>$，$e\in E$，$E'\subseteq E$，定义表达式
+    \begin{Equation}
+        G-E'
+    \end{Equation}
+    表示从$G$中删除$E'$中所有的边，若$E'=\qty{e}$则可用$G-e$简记。
+\end{BoxDefinition}
+
+这里我们注意到，删除顶点时需要删除其关联边，删除边时则不用删除其端点，这是因为，边是绝不允许悬空的，哪怕少了一个端点的边都是不合法，但相反，点则是可以被孤立的。
+
+\begin{itemize}
+    \item 删除顶点后，连通分支\footnote{通俗的说，连通分支就是代表图中有几个互不连通的孤岛，连通图的连通分支为$1$。}可能会增加、不变、减少。
+    \item 删除边后，连通分支可能增加、不变，但绝不可能减少。
+\end{itemize}
+
+\begin{BoxDefinition}[点割集与割点]
+    设无向图$G=\<V,E>$，$V'\subset V$，如果在$G$中删除点集$V'$后，连通分支增加
+    \begin{Equation}
+        p(G-V')>p(G)
+    \end{Equation}
+    且如果减去的是$V'$的任意真子集$V''$，连通分支不变
+    \begin{Equation}
+        \forall V''\subset V'\qquad p(G-V'')=p(G)
+    \end{Equation}
+    则称$V'$为$G$的\uwave{点割集}，特别的若$V'=\qty{v}$为点割集，则称$v$为\uwave{割点}。
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[边割集与割边]
+    设无向图$G=\<V,E>$，$V'\subset V$，如果在$G$中删除边集$E'$后，连通分支增加
+    \begin{Equation}
+        p(G-E')>p(G)
+    \end{Equation}
+    且如果减去的是$E'$的任意真子集$E''$，连通分支不变
+    \begin{Equation}
+        \forall E''\subset E'\qquad p(G-E'')=p(G)
+    \end{Equation}
+    则称$E'$为$G$的\uwave{边割集}，特别的若$E'=\qty{e}$为边割集，则称$e$为\uwave{割边}，也称为\uwave{桥}。
+\end{BoxDefinition}
+
+关于\fancyref{def:点割集与割点}和\fancyref{def:边割集与割边}，我们说明以下几点
+\begin{itemize}
+    \item 完全图$K_n$不存在点割集，零图不存在点割集和边割集，因为其已没什么可割的了。
+    \item 若$E'$为边割集，则$p(G-E')=p(G)+1$，即边割集最多只能将其割为两部分。
+    \item 若$V'$为点割集，则$p(G-V')\geq p(G)+1$，即点割集可以将其割为多个部分。
+\end{itemize}
+
+\begin{BoxDefinition}[点连通度]
+    设无向连通图$G=\<V,E>$，定义$G$的点连通度为
+    \begin{Equation}
+        \kappa(G)=\min\qty{|V'|\ \Big|\ \text{$V'$是$G$的点割集}\vee\text{$G-V'$为平凡图}}
+    \end{Equation}
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[边连通度]
+    设无向连通图$G=\<V,E>$，定义$G$的边连通度为
+    \begin{Equation}
+        \lambda(G)=\min\qty{|E'|\ \Big|\ \text{$E'$是$G$的边割集}}
+    \end{Equation}
+\end{BoxDefinition}
+
+所谓点连通度或边连通度，其实就是指图的连通性被破坏的难易程度，就是说，\empx{最少删除多少条点或边就可以使得图不再连通}。由于删除点的同时是需要移除关联边的，图在过程中是不断简化的，因此，图的连通性可能始终无法被破坏，因此点连通度我们特别规定，如果将图删除的只剩一个顶点（平凡图），此时删除顶点的数目也可以视为点连通度（图已被完全破坏）。
+\begin{itemize}
+    \item 若$G$是平凡图，那么，点连通度$\kappa(G)=0$，边连通度$\lambda(G)=0$。
+    \item 若$G$是完全图$K_n$，那么，点连通度$\kappa(G)=n-1$，边连通度$\lambda(G)=n-1$。
+    \item 若$G$中存在割点，则点连通度$\kappa(G)=1$。
+    \item 若$G$中存在割边，则边连通度$\lambda(G)=1$。
+\end{itemize}
+另外，连通度的定义是建立在连通图下的，规定非连通图$G$的点连通度和边连通度为$0$。
+\begin{BoxTheorem}[连通度与最小度的关系]
+    对于任意的无向图，有
+    \begin{Equation}
+        \kappa(G)\leq \lambda(G)\leq\delta(G)
+    \end{Equation}
+    其中$\kappa(G),\lambda(G),\delta(G)$分别表示点连通度、边连通度、最小度（\xrefeq{最小度}）。
+\end{BoxTheorem}
+有向图中也有连通和连通图的概念，但稍微复杂一些，整理如下
+\begin{Table}[有向图的连通性]
+<连通类型&连通定义&等价命题\\>
+$D=\<V,E>$弱连通&略去$D$的各边方向得到的无向图为连通图&--\\
+$D=\<V,E>$单向连通&对于$\forall u,v\in V$有“$u$可达$v$”$\vee$“$v$可达$u$”&存在经过所有顶点的通路\\
+$D=\<V,E>$强连通&对于$\forall u,v\in V$有“$u$可达$v$”$\wedge$“$v$可达$u$”&存在经过所有顶点的回路\\
+\end{Table}
+有向图中，顶点间的距离不满足对称性$d\<u,v>\neq d\<v,u>$。

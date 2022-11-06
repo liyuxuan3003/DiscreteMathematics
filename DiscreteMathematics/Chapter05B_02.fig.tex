@@ -1,0 +1,23 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\tikzset{edg/.style={gray,postaction={decorate}}}
+
+\path
+    (0,3) node[point,name=v1,label=above left:$v_1$]{}
+    (0,0) node[point,name=v2,label=below left:$v_2$]{}
+    (3,0) node[point,name=v3,label=below right:$v_3$] {};
+
+\begin{scope}[decoration={markings,
+    mark=at position 0.5 with {\arrow{latex}}}] 
+    \draw[edg] (v1)-- node[left] {$\<v_1,v_2>=e_1$} (v2);
+    \draw[edg] (v2)-- node[below] {$\<v_2,v_3>=e_2$} (v3);
+    \draw[edg] (v3)-- node[right=0.2cm] {$\<v_3,v_1>=e_3$} (v1);
+    \draw[edg] (v1) to[out=45,in=45] node[above right] {$\<v_1,v_1>=e_4$} ++(-0.8,+0.8)
+     to[out=-135,in=-135] (v1);
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

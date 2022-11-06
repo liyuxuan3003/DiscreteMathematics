@@ -1,0 +1,285 @@
+\section{图的定义和基本概念}
+
+\subsection{图的定义}
+图是顶点和边的集合，取决于边的方向性，可以分为无向图和有向图两种类型。
+\begin{BoxDefinition}[无向图]
+    定义\uwave{无向图}是两个集合构成的有序对
+    \begin{Equation}
+        G=\<V,E>
+    \end{Equation}
+    其中$V\neq\empty$称为\uwave{顶点集}，其元素称为\uwave{顶点}或\uwave{节点}。
+
+    其中$E$是顶点集的无序积$V\dprod V$的多重子集，称为\uwave{边集}，其元素称为\uwave{无向边}或简称\uwave{边}。
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[有向图]
+    定义\uwave{有向图}是两个集合构成的有序对
+    \begin{Equation}
+        D=\<V,E>
+    \end{Equation}
+    其中$V\neq\empty$称为\uwave{顶点集}，其元素称为\uwave{顶点}或\uwave{节点}。
+
+    其中$E$是顶点集的有序积$V\times V$的多重子集，称为\uwave{边集}，其元素称为\uwave{有向边}或简称\uwave{边}。
+\end{BoxDefinition}
+
+我们可以通过图方法示表示无向图和有向图，如\xref{fig:图的示意图}所示，顶点总是用一个点表示，而对于边，无向边$(v_i,v_j)$是$v_i$与$v_j$间的线段，有向边$\<v_i,v_j>$则表现为$v_i$至$v_j$的有向线段。
+
+我们有时也会用$e_1,e_2,e_3,\cdots$的方式逐一表示边。需要注意的是，边是$V\times V$或$V\dprod V$的多重子集，由于$(v_i,v_i)$或$\<v_i,v_i>$并没有什么更多特殊之处，因此顶点到顶点自身的边是被允许的，同时，由于边集是多重集合，因此在两个顶点间可以存在不止一条边，这没有任何妨碍。
+
+\begin{Figure}[图的示意图]
+    \begin{FigureSub}[无向图]
+        \includegraphics[scale=0.8]{build/Chapter05B_01.fig.pdf}
+        \hspace{0.7cm}
+    \end{FigureSub}
+    \hspace{0.4cm}
+    \begin{FigureSub}[有向图]
+        \includegraphics[scale=0.8]{build/Chapter05B_02.fig.pdf}
+        \hspace{0.7cm}
+    \end{FigureSub}
+\end{Figure}
+
+通常来说，我们用$G$表示无向图而用$D$表示有向图，但$G$也可以泛指图。
+
+\begin{BoxDefinition}[图的阶数]
+    设图$G=\<V,E>$，定义其阶数 $n$为顶点集的元素数目
+    \begin{Equation}
+        |V|=n
+    \end{Equation}
+    此时我们可以将图$G$称为\ \uwave{$n$阶图}。
+\end{BoxDefinition}
+
+图的顶点集必须非空，但是，图的边集可以为空集，即只有顶点而没有任何边，称为零图。
+\begin{BoxDefinition}[零图]*
+    设图$G=\<V,E>$，若其边集为空
+    \begin{Equation}
+        E=\empty
+    \end{Equation}
+    则称$G$为\uwave{零图}，若$G$为$n$阶图则称之为$n$阶零图，特别的将$1$阶零图称为\uwave{平凡图}。
+\end{BoxDefinition}
+
+\subsection{图的基本概念}
+第一步，我们来梳理边和边所连接的顶点间的关系。
+
+\begin{BoxDefinition}[图的关联和端点]
+    设无向图$G=\<V,E>$，设边$e_k=(v_i,v_j)\in E$
+    \begin{itemize}
+        \item 称顶点$v_i,v_j$是边$e_k$的\uwave{端点}。
+        \item 称边$e_k$与顶点$v_i,v_j$\ \uwave{关联}。
+    \end{itemize}
+    若边$e_k=\<v_i,v_j>$实为有向边，进一步的，称$v_i$为$e_k$的\uwave{始点}，称$v_j$为$e_k$的\uwave{终点}。
+
+    若某个顶点没有任何边与之关联，即该顶点不是任何边的端点，则称该顶点为\uwave{孤立点}。
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[图的关联次数]
+    设无向图$G=\<V,E>$，设边$e_k=(v_i,v_j)\in E$
+    \begin{itemize}
+        \item 若$v_i\neq v_j$，则称$e_k=(v_i,v_j)$与顶点$v_i,v_j$的关联次数为$1$。
+        \item 若$v_i=v_j$，则称$e_k=(v_i,v_i\hspace{0.1em})$与顶点$v_i$的关联次数为$2$，此时边$e_k$称为\uwave{环}。
+        \item 设$v_x$是异于$v_i,v_j$的顶点，即$v_x$不是$e_k$的端点，则称$e_k$与$v_x$的关联次数为$0$。
+    \end{itemize}
+\end{BoxDefinition}
+
+第二步，我们来梳理那些彼此之间“靠的很近”的边或顶点。
+
+\begin{BoxDefinition}[无向图的相邻与平行]
+    设无向图$G=\<V,E>$，设边$e_{k1},e_{k2}\in E$
+    \begin{itemize}
+        \item 若边$e_{k1},e_{k2}$间存在一个端点相同，那么就称边$e_{k1}$与$e_{k2}$\ \uwave{相邻}。
+        \item 若边$e_{k1},e_{k2}$间的两个端点都相同，那么就称边$e_{k1}$与$e_{k2}$\ \uwave{平行}。
+    \end{itemize}
+    在无向图中，若两顶点$v_1,v_2$分别是同一条边的端点，那么就称$v_1$与$v_2$相邻。
+\end{BoxDefinition}
+\begin{BoxDefinition}[有向图的相邻与平行]*
+    设有向图$D=\<V,E>$，设边$e_{k1},e_{k2}\in E$
+    \begin{itemize}
+        \item 若前者的终点恰是后者的起点，那么就称边$e_{k1}$与$e_{k2}$\ \uwave{相邻}。
+        \item 若两者的起点和终点完全相同，那么就称边$e_{k1}$与$e_{k2}$\ \uwave{平行}。
+    \end{itemize}
+    在有向图中，若两顶点$v_1,v_2$分别是同一条边的起点和终点，那么就称$v_1$与$v_2$相邻。
+\end{BoxDefinition}
+
+这里无向图和有向图的相邻边和平行边的定义是不相同的，如\xref{tab:相邻边和平行边的定义差异}所示。
+\begin{Table}[相邻边和平行边的定义差异]{llllcc}
+<图的类型&边的描述&第一条边&第二条边&边的关系&图示\\>
+\mr{4}[-9ex]{无向图}
+&端点共用&$e_{k1}=(v_r,v_s)$&$e_{k2}=(v_p,v_s)$&相邻&\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.8]{build/Chapter05B_05.fig.pdf}}\\
+&端点共用&$e_{k1}=(v_r,v_s)$&$e_{k2}=(v_s,v_p)$&相邻&\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.8]{build/Chapter05B_05.fig.pdf}}\\
+&端点相同&$e_{k1}=(v_r,v_s)$&$e_{k2}=(v_r,v_s)$&平行~相邻&\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.8]{build/Chapter05B_08.fig.pdf}}\\
+&端点相同&$e_{k1}=(v_r,v_s)$&$e_{k2}=(v_s,v_r)$&平行~相邻&\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.8]{build/Chapter05B_08.fig.pdf}}\\
+\hlinelig
+\mr{4}[-9ex]{有向图}
+&终点共用&$e_{k1}=\<v_r,v_s>$&$e_{k2}=\<v_p,v_s>$&--&\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.8]{build/Chapter05B_03.fig.pdf}}\\
+&首尾相接&$e_{k1}=\<v_r,v_s>$&$e_{k2}=\<v_s,v_p>$&相邻&\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.8]{build/Chapter05B_04.fig.pdf}}\\
+&首尾相同&$e_{k1}=\<v_r,v_s>$&$e_{k2}=\<v_r,v_s>$&平行&\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.8]{build/Chapter05B_06.fig.pdf}}\\
+&首尾成环&$e_{k1}=\<v_r,v_s>$&$e_{k2}=\<v_s,v_r>$&相邻&\xcell<c>[1.5ex][0.0ex]{\includegraphics[scale=0.8]{build/Chapter05B_07.fig.pdf}}\\
+\end{Table}
+
+\subsection{欧拉定理}
+在介绍欧拉定理之前，我们需要先引入顶点的度数的概念。
+\begin{BoxDefinition}[无向图顶点的度]
+    设$G=\<V,E>$为无向图，对于顶点$v\in V$，记$v$的\uwave{度数} $d(v)$为$v$作为端点的次数之和。
+\end{BoxDefinition}
+顶点的度可以通俗的理解为其连接的边数，但是一个特别的例子是环，由于环的两个端点都连接在同一顶点上，因此，如果顶点连接了一个环，其将充当两次端点，其度数应加$2$而非$1$。
+
+\begin{BoxDefinition}[悬挂顶点]
+    如果一个顶点$v$的度为零，即
+    \begin{Equation}
+        d(v)=0
+    \end{Equation}
+    那么我们就称该顶点为一个\uwave{悬挂顶点}。
+\end{BoxDefinition}
+\begin{BoxDefinition}[悬挂边]
+    如果一条边与一个悬挂顶点关联，那么我们就称该边为一条\uwave{悬挂边}。
+\end{BoxDefinition}
+
+在无向图$G$中，我们可以定义\uwave{最大度}和\uwave{最小度}的概念
+\begin{Gather}[6pt]
+    \Delta(G)=\max\qty{d(v)\mid v\in V}\xlabeleq{最大度}\\
+    \delta(G)=\min\qty{d(v)\mid v\in V}\xlabeleq{最小度}
+\end{Gather}
+在有向图中也有度的概念，但其可以进一步分裂为入度和出度两个概念。
+\begin{BoxDefinition}[有向图顶点的度]
+    设$D=\<V,E>$为有向图，对于顶点$v\in V$
+    \begin{itemize}
+        \item 记$v$的\uwave{出度} $d^{+}(v)$为$v$作为始点的次数之和。
+        \item 记$v$的\uwave{入读} $d^{-}(v)$为$v$作为终点的次数之和。
+    \end{itemize}
+    仍然定义$v$的度$d(v)$为$v$作为端点的次数之和，但是这里有
+    \begin{Equation}
+        d(v)=d^{+}(v)+d^{-}(v)
+    \end{Equation}
+\end{BoxDefinition}
+在有向图中，出度即该顶点“发射”了几条边，入度即该顶点“接收”了几条边。
+
+在有向图中仍有$\Delta(d),\delta(d)$的概念，但基于出度和入度，还有$\Delta^{+}(d),\Delta^{-}(d),\delta^{+}(d),\delta^{-}(d)$。
+
+\begin{BoxTheorem}[欧拉定理]
+    任何图的所有顶点的度数之和都等于边数的$2$倍。
+
+    即对于$G=\<V,E>$，若顶点集$V=\qty{v_1,v_2,\cdots,v_n}$，且边的条数$\abs{E}=m$
+    \begin{Equation}
+        \Sum[i=1][n]d(v_i)=2m
+    \end{Equation}
+\end{BoxTheorem}
+\begin{Proof}
+    这很容易证明，图中包括环在内的每条边均有两个端点，所以在计算各顶点度数之和时，每条边均将提供$2$度（不必关心这些度在顶点上的分配），因而总计$m$条边就可以提供$2m$度。
+\end{Proof}
+
+\fancyref{thm:欧拉定理}有一个常用的推论。
+
+\begin{BoxCorollary}[欧拉定理的推论]
+    任何图的奇度顶点的数目都必然为偶数个。
+\end{BoxCorollary}
+\begin{Proof}
+    设$G=\<V,E>$是任意一个图，记$\abs{E}=m$，设
+    \begin{Gather}[6pt]
+        V_1=\qty{v\mid v\in V\con d(v)\text{为奇数}}\\
+        V_2=\qty{v\mid v\in V\con d(v)\text{为偶数}}
+    \end{Gather}
+    很显然
+    \begin{Equation}
+        V_1\cap V_2=\empty\qquad
+        V_1\cup V_2=V
+    \end{Equation}
+    因此我们可以将\fancyref{thm:欧拉定理}中关于$V$的求和转化为关于$V_1,V_2$的求和的和
+    \begin{Equation}&[1]
+        2m=\Sum[v\in V]d(v)=
+        \Sum[v\in V_1]d(v)+
+        \Sum[v\in V_2]d(v)
+    \end{Equation}
+    这里$\Sum[v\in V_2]d(v)$是对偶度顶点度数的求和，每一个$d(v)$都是偶数，因此求和结果也必然为偶数，而\xrefpeq{1}指出$\Sum[v\in V_1]d(v)+\Sum[v\in V_2]d(v)=2m$为偶数，故$\Sum[v\in V_1]d(v)$也是偶数，但在这里，每一$d(v)$都是奇数，只有偶数个奇数相加才得到偶数，因此奇度顶点必为偶数个。
+\end{Proof}
+
+\begin{BoxDefinition}[图的度数列]
+    设无向图$G$的顶点集$V=\qty{v_1,v_2,\cdots,v_n}$，则定义$G$度数列为
+    \begin{Equation}
+        d(v_1),d(v_2),\cdots,d(v_n)
+    \end{Equation}
+    设有向图$D$的顶点集$V=\qty{v_1,v_2,\cdots,v_n}$，则除了度数列，还可以定义出度列和入度列
+    \begin{Gather}
+        d^{+}(v_1),d^{+}(v_2),\cdots,d^{+}(v_n)\\
+        d^{-}(v_1),d^{-}(v_2),\cdots,d^{-}(v_n)\\
+    \end{Gather}
+\end{BoxDefinition}
+
+\subsection{特殊的图}
+\begin{BoxDefinition}[边的重数]
+    定义两个顶点间的平行边的条数，为该边上的\uwave{重数}。
+\end{BoxDefinition}
+\begin{BoxDefinition}[多重图]
+    定义含有平行边的图为\uwave{多重图}。
+\end{BoxDefinition}
+\begin{BoxDefinition}[简单图]
+    定义不含有环和平行边的图为\uwave{简单图}。
+\end{BoxDefinition}\goodbreak
+
+\begin{BoxDefinition}[完全图]
+    设$G=\<V,E>$是$n$阶简单图，若$G$中的任意顶点都与其余$n-1$个顶点相邻，那么我们就称$G$为$n$阶\uwave{完全图}，较特别的，我们还可以用符号$K_n$表示$n$阶无向完全图。
+\end{BoxDefinition}
+\xref{fig:完全图}列出了$3$阶无向完全图$K_3$和$3$阶有向完全图，容易看出它们间的关系。
+\begin{Figure}[完全图]
+    \begin{FigureSub}[$3$阶无向完全图]
+        \includegraphics{build/Chapter05B_09.fig.pdf}
+    \end{FigureSub}
+    \hspace{1cm}
+    \begin{FigureSub}[$3$阶有向完全图]
+        \includegraphics{build/Chapter05B_10.fig.pdf}
+    \end{FigureSub}
+\end{Figure}
+就像集合具有子集一样，图同样有子图，不过，图既然是由顶点集和边集构成的有序对，子图的“子属性”将可能会表现在两个方面，顶点少一些，或者，边少一些，或两种情况兼有。
+\begin{BoxDefinition}[子图]
+    设$G=\<V,E>$和$G'=\<V',E'>$是两个同类型的图，若
+    \begin{Equation}
+        V'\subseteq V\con E'\subseteq E
+    \end{Equation}
+    那么，称$G'$为$G$的\uwave{子图}，称$G$为$G'$的\uwave{母图}，记作
+    \begin{Equation}
+        G'\subseteq G
+    \end{Equation}
+\end{BoxDefinition}
+就像子集和真子集的关系一样，如果有$G'\neq G$，则可记$G'\subset G$并称$G'$为$G$的\uwave{真子图}。
+
+这里定义的\fancyref{def:子图}给出的定义中，子图的顶点集和边集都可以是母图的子集，但是如果我们作一些额外的限定，例如，子图的顶点集保持不变，则就得到了生成子图的定义。
+\begin{BoxDefinition}[生成子图]
+    设$G=\<V,E>$和$G'=\<V',E'>$是两个同类型的图，若$G'$为$G$的子图，且有
+    \begin{Equation}
+        V'=V
+    \end{Equation}
+    则称$G'$为$G$的\uwave{生成子图}，换言之，生成子图即顶点集保持不变的子图。
+\end{BoxDefinition}
+这里还有一种构造子图的方法，我们可以在$V,E$的范围内给定一个顶点集$V_0$或边集$E_0$
+\begin{itemize}
+    \item 若给定了顶点集$V_0$，那么要求子图的边集仅包含那些两个端点均在$V_0$中的边。
+    \item 若给定了边集$E_0$，那么要求子图的顶点集仅由边集$E_0$的端点构成。
+\end{itemize}
+这样由图$G$通过指定$V_0$或$E_0$得到的子图$G'$，称为$G$的\uwave{导出子图}。
+
+\begin{BoxDefinition}[导出子图]
+    设$G=\<V,E>$和$G'=\<V',E'>$是两个同类型的图，若$G'$为$G$的子图，且有
+    \begin{itemize}
+        \item 若指定$V_0=V'\neq\empty$，{且此时$E'$由$E$中两端点均在$V_0$的所有边构成}，那么我们就称子图$G'=\<V',E'>$是其母图$G$关于给定顶点集$V_0$的导出子图，可以记作
+        \begin{Equation}
+            G'=G[V_0]
+        \end{Equation}
+        \item 若指定$E_0=E'\neq\empty$，{且此时$V'$由给定边集$E_0$中边的端点的全体构成}，那么我们就称子图$G'=\<V',E'>$是其母图$G$关于给定边集$E_0$的导出子图，可以记作
+        \begin{Equation}
+            G'=G[E_0]
+        \end{Equation}
+    \end{itemize}
+\end{BoxDefinition}
+
+就像集合具有补集的概念一样，图也有补图的概念，而扮演全集角色的当然就应是相应阶数的$K_n$完全图，补图中有的边恰是原先没有的，补图中没有的边恰是原先的边。因此，补图的概念仅能限于简单图的范畴中，因为完全图$K_n$是所有同阶图的母图，但这不适用于重边。
+\begin{BoxDefinition}[补图]
+    设$G=\<V,E>$为$n$阶无向简单图，记
+    \begin{Equation}
+        \xbar{E}=V\dprod V-E
+    \end{Equation}
+    那么，我们就称$\xbar{G}=\<V,\xbar{E}>$为图$G$的\uwave{补图}。
+\end{BoxDefinition}
+这里\xref{fig:补图}给出了补图的一个例子，蓝线和白线互为彼此的补图
+\begin{Figure}[补图]
+    \includegraphics{build/Chapter05B_11.fig.pdf}
+\end{Figure}
+
+容易理解，$n$阶完全图$K_n$的补图$\xbar{K_n}$就是$n$阶零图。

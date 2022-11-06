@@ -1,0 +1,22 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}
+
+\tikzset{edg1/.style={gray}}
+\tikzset{edg2/.style={blue!50!white}}
+
+\path
+    (90:2) node[point,name=v1,label=above:$v_1$]{}
+    (90+72*1:2) node[point,name=v2,label=left:$v_2$]{}
+    (90+72*2:2) node[point,name=v3,label=below:$v_3$]{}
+    (90+72*3:2) node[point,name=v4,label=below:$v_4$]{}
+    (90+72*4:2) node[point,name=v5,label=right:$v_5$]{};
+
+\draw[edg1] (v1)--(v2)--(v3)--(v4)--(v5)--(v1);
+\draw[edg2] (v1)--(v3)--(v5)--(v2)--(v4)--(v1); 
+
+
+
+\end{tikzpicture}
+\end{document}

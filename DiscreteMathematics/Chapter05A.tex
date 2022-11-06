@@ -1,0 +1,57 @@
+\section{无序积与多重集合}
+在正式开始前，我们需要补充两个概念，无序积和多重集合。
+
+\subsection{无序对与无序积}
+\begin{BoxDefinition}[无序对]
+    由两个元素$x$和$y$构成的集合，称为\uwave{无序对}，记作
+    \begin{Equation}
+        (x,y)
+    \end{Equation}
+\end{BoxDefinition}
+这里无序对和先前的\hyperref[def:有序对]{有序对}是相似的，两者的差异仅在于元素顺序是否可以交换
+\begin{Equation}
+    (x,y)=(y,x)\qquad \<x,y>\neq \<y,x>
+\end{Equation}
+这里我们也可以效仿先前的\hyperref[def:笛卡尔积]{笛卡尔积}，或者称为有序积，定义无序积的概念。
+\begin{BoxDefinition}[无序积]
+    设$A,B$为集合，分别以$A,B$中元素构成无序对。
+    
+    定义所有这样的无序对组成的集合为$A$和$B$的\uwave{无序积}，记作$A\dprod B$，符号化为
+    \begin{Equation}
+        A\dprod B=\qty{(x,y)\mid x\in A\con y\in B}
+    \end{Equation}
+\end{BoxDefinition}
+无序积和有序积除了元素的属性不同之外，较为显著的一个差异在于
+\begin{Equation}
+    |A\times B|=|A|\cdot|B|\qquad
+    |A\dprod B|\leq|A|\cdot |B|
+\end{Equation}
+这是因为假如$A,B$中有两个以上的公共元素，例如设$A=\qty{r,s,p},B=\qty{r,s}$，那么
+\begin{Equation}
+    A\dprod B=\qty{(r,r),(r,s),(s,r),(s,s),(p,r),(p,s)}
+\end{Equation}
+但这里$(r,s)=(s,r)$是完全相同的（所谓无序），因此$A\dprod B$中实际只有五个元素
+\begin{Equation}
+    A\dprod B=\qty{(r,r),(r,s),(s,s),(p,r),(p,s)}
+\end{Equation}
+这里的一个特例是
+\begin{Equation}
+    |A\times A|=|A|^2\qquad
+    |A\dprod A|=\frac{|A|^2+|A|}{2}
+\end{Equation}
+这是因为考虑$A\dprod A$时，在$A$中的第一个元素可以和所有的$|A|$个元素组成无序积，为了避免重复，第二个元素只有$|A|-1$个选择，第三个元素只有$|A|-2$个选择，最终的结果就是
+\begin{Equation}
+    \qquad\quad
+    |A\dprod A|=|A|+(|A|-1)+(|A|-2)+\cdots+2+1=\frac{(|A|+1)\cdot|A|}{2}=\frac{|A|^2+|A|}{2}
+    \qquad\quad
+\end{Equation}
+
+\subsection{多重集合的概念}
+通常来说，集合中的元素不应重复出现，而如果我们允许元素重复出现，则称为\uwave{多重集合}。
+
+例如对于下面的两个集合
+\begin{Equation}
+    \qty{a,b,c}\qquad
+    \qty{a,b,b,c,c,c}
+\end{Equation}
+作为集合是相同的，作为多重集合则是不同的。而在多重集合中，我们将某个元素重复的次数称为\uwave{重复度}，依这个定义，在多重集合$\qty{a,b,b,c,c,c}$中元素$a,b,c$的重复度就分别为$1,2,3$。
