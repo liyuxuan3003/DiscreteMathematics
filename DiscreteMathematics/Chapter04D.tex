@@ -1,0 +1,99 @@
+\section{关系的性质}
+
+\subsection{自反性和反自反性}
+\begin{BoxDefinition}[自反性和反自反性]
+    设$R$为$A$上的关系，若$R$满足以下性质，则称$R$在$A$上是\uwave{自反}的
+    \begin{Equation}
+        \forall x(x\in A\to\<x,x>\in R)
+    \end{Equation}
+    设$R$是$A$上的关系，若$R$满足以下性质，则称$R$在$A$上是\uwave{反自反}的
+    \begin{Equation}
+        \forall x(x\in A\to\<x,x>\notin R)
+    \end{Equation}
+\end{BoxDefinition}
+\fancyref{def:自反性和反自反性}的含义是
+\begin{itemize}
+    \item 自反性就是说，关系中存在所有自身到自身的联系。
+    \item 反自反性则是说，关系中不存在任何自身到自身的联系
+\end{itemize}
+\begin{Figure}[自反性与反自反性]
+    \includegraphics[scale=1]{build/Chapter04D_01.fig.pdf}
+\end{Figure}
+自反性和反自反性是互斥的，关系不可能同时是自反和反自反的，故有\xref{fig:自反性与反自反性}的文氏图。\goodbreak
+
+自反性和反自反性关系在集合、矩阵、关系图的表示中的特征如\xref{tab:自反性与反自反性}所示。
+\begin{Table}[自反性与反自反性]
+<性质&集合&关系矩阵&关系图\\>
+自反关系&$I_A\cap R=I_A$&对角线全为$1$&每个顶点都有环\\
+反自反关系&$I_A\cap R=\empty$&对角线全为$0$&每个顶点都无环\\
+两者均能满足&--&--&--\\
+两者均不满足&$I_A\cap R\neq I_A,\empty$&对角线既有$1$又有$0$&同时存在有环和无环的节点\\
+\end{Table}
+这里列举了最大和最小的自反关系和反自反关系
+\begin{itemize}
+    \item 最大的自反关系，是全域关系$E_A$
+    \item 最小的自反关系，是恒等关系$I_A$
+    \item 最大的反自反关系，是$E_A-I_A$
+    \item 最小的反自反关系，是空关系$\empty$
+\end{itemize}
+这里“最大”和“最小”指的是关系集合中元素个数的多少。
+
+\subsection{对称性和反对称性}
+\begin{BoxDefinition}[对称性和反对称性]
+    设$R$为$A$上的关系，若$R$满足以下性质，则称$R$在$A$上是\uwave{对称}的
+    \begin{Equation}
+        \forall x\forall y(x,y\in A\wedge\<x,y>\in R\to\<y,x>\in R)
+    \end{Equation}
+    设$R$是$A$上的关系，若$R$满足以下性质，则称$R$在$A$上是\uwave{反对称}的
+    \begin{Equation}
+        \forall x\forall y(x,y\in A\wedge\<x,y>\in R\wedge\<y,x>\in R\to x=y)
+    \end{Equation}
+\end{BoxDefinition}
+\fancyref{def:对称性和反对称性}的含义是
+\begin{itemize}
+    \item 对称性就是说，在关系中，如果存在某个方向的联系，那么一定存在反方向的联系。
+    \item 反对称性刚好相反，联系只被允许是单方向的，除非，联系是到自身的。
+\end{itemize}
+由于对称性和反对称性的分歧点在于，对于不是到自身的联系，是一定双向还是一定单向，因此两者并不是不可调和的，只要恰当的回避分歧，即考虑只有到自身联系的关系，那么对称性和反对称性是完全可以同时成立的，因此两者的文氏图，如\xref{fig:对称性和反对称性}所示，是存在交集部分的。\goodbreak
+
+对称性和反对称性的文氏图如\xref{fig:对称性和反对称性}所示，注意观察与\xref{fig:自反性与反自反性}的差异
+\begin{Figure}[对称性和反对称性]
+    \includegraphics[scale=1]{build/Chapter04D_02.fig.pdf}
+\end{Figure}
+
+对称性和反对称性的判定无关到自身的联系，因此在讨论其集合特点时，我们通常需要定义辅助集合$S$为关系$R$中减去恒等关系（即减去所有到自身的联系）后得到的关系集合。
+\begin{Equation}
+    S=R-I_A
+\end{Equation}
+
+对称性和反对称性在集合、矩阵、关系图的表示中的特征如\xref{tab:对称性和反对称性}所示。
+\begin{Table}[对称性和反对称性]
+    <性质&集合&关系矩阵&关系图\\>
+    对称关系&$S\cap S^{-1}=S$&矩阵为对称矩阵&每条边都是双向的\\
+    反对称关系&$S\cap S^{-1}=\empty$&矩阵$i\neq j,r_{ij}\cap r_{ji}=0$&每条边都是单向的\\
+    两者均能满足&$S=\empty$&矩阵仅在对角线有$1$，其他元素为$0$&仅有环\\
+    两者均不满足&$S\cap S^{-1}\neq S,\empty$&（无显著特征）&兼有单向和双向边\\
+\end{Table}
+如果我们用$R$而不是$S$表示，对称关系的特征仍可以表示为
+\begin{Equation}
+    R\cap R^{-1}=R
+\end{Equation}
+如果我们用$R$而不是$S$表示，反对称关系的特征可以表示为
+\begin{Equation}
+    R\cap R^{-1}\subseteq I_A
+\end{Equation}
+最大的对称关系是全域关系$E_A$，最小的对称关系和反对称关系均为空关系$\empty$。
+
+\subsection{传递性}
+\begin{BoxDefinition}[传递性]
+    设$R$为$A$上的关系，若
+    \begin{Equation}
+        \forall x\forall y\forall z\qty(x,y,z\in A\wedge\<x,y>\in R\wedge \<y,z>\in R\to\<x,z>\in R)
+    \end{Equation}
+    则称$R$是$A$上的\uwave{传递关系}。
+\end{BoxDefinition}
+很容易理解，传递关系的关系集合将具有以下特征
+\begin{Equation}
+    R\circ R\subseteq R
+\end{Equation}
+即传递关系与自身的复合的结果仍然为自身的子集。

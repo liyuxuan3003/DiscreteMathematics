@@ -1,0 +1,68 @@
+\goodbreak
+\section{代数系统}
+
+\subsection{代数系统的定义}
+\begin{BoxDefinition}[代数系统]
+    定义非空集合$S$和$S$上的$k$个一元或二元运算
+    \begin{Equation}
+        f_1,f_2,\cdots,f_k
+    \end{Equation}
+    组成的系统称为一个\uwave{代数系统}，简称\uwave{代数}，记作
+    \begin{Equation}
+        \<S,f_1,f_2,\cdots,f_k>
+    \end{Equation}
+\end{BoxDefinition}
+在代数系统$\<S,f_1,f_2,\cdots,f_k>$中，我们也会将集合$S$称为\uwave{载体}。
+
+\begin{enumerate}
+    \item $\<\N,+>$和$\<\Z,+,\times>$是代数系统，运算符$+$和$\cdot$表示普通加法和乘法。
+    \item $\<\mathcal{P}(S),\cup,\cap,\sim>$是代数系统，$\mathcal{P}(S)$是幂集，$\cup,\cap,$是并和交，$\sim$是绝对补（全集为$S$）。
+\end{enumerate}
+以上列举的两个代数系统中的运算都是我们比较熟悉的，这里我们来看一些新定义的运算
+\begin{Equation}
+    \<\Z_n,\oplus,\otimes>\qquad \Z_n=\qty{0,1,2,\cdots,n-1}
+\end{Equation}
+这里$\oplus$和$\otimes$分贝表示“模$n$加法”和“模$n$乘法”
+\begin{Equation}
+    \forall x,y\in\Z_n\qquad
+    x\oplus y=(x+y)\mathbin{\mathrm{mod}} n\qquad
+    x\otimes y=(xy)\mathbin{\mathrm{mod}} n
+\end{Equation}
+在代数系统$\<S,\circ>$中，如果$\circ$运算在$S$中具有某些特异元素，例如幺元$e$和零元$\theta$，那么我们也可以将这些特异元素作为系统成分列出来，即$\<S,\circ,e,\theta>$，这里的$e,\theta$统称为\uwave{代数常数}。
+
+\subsection{代数系统的分类}
+\begin{BoxDefinition}[同类型的代数系统]
+    如果两个代数系统
+    \begin{Equation}
+        V_1=\<S_1,f_1^{(1)},f_{2}^{(1)},\cdots,f_n^{(1)}>
+        \qquad
+        V_2=\<S_2,f_1^{(2)},f_{2}^{(2)},\cdots,f_n^{(2)}>
+    \end{Equation}
+    运算个数相同，相应运算的元数和代数常数个数相同，则称它们是\uwave{同类型的代数系统}。
+\end{BoxDefinition}
+例如$V_1=\<\R,+,\cdots,0,1>$和$V_2=\<M_n(\R),+,\cdot,\vb*{O},\vb*{E}>$就是同类型的代数系统。
+
+\begin{BoxDefinition}[同种的代数系统]
+    如果两个代数是同类型的
+    \begin{Equation}
+        V_1=\<S_1,f_1^{(1)},f_{2}^{(1)},\cdots,f_n^{(1)}>
+        \qquad
+        V_2=\<S_2,f_1^{(2)},f_{2}^{(2)},\cdots,f_n^{(2)}>
+    \end{Equation}
+    且它们相应运算具有相同的运算性质，则称它们是\uwave{同种的代数系统}。
+\end{BoxDefinition}
+
+\subsection{子代数系统}
+\begin{BoxDefinition}[子代数系统]
+    设$V=\<S,f_1,f_1,\cdots,f_n>$是代数系统，而$B$是$S$的非空子集，即
+    \begin{Equation}
+        B\subseteq S\qquad B\neq\empty
+    \end{Equation}
+    若$B$也对$f_1,f_2,\cdots,f_n$封闭，且$B$和$S$含有相同的代数常数，则称$\<B,f_1,f_1,\cdots,f_n>$是代数系统$V$的\uwave{子代数系统}，简称\uwave{子代数}。有时，我们也直接用$B$简记子代数系统。
+\end{BoxDefinition}
+值得注意的是，代数$V$与其子代数$B$一定是同类型且同种的。
+\begin{itemize}
+    \item 最大的子代数：代数$V$自身（因此任何代数系统$V$都一定存在子代数）。
+    \item 最小的子代数：代数$V$中的所有代数常数构成集合$B$，且扩充$B$使其对所有运算封闭。
+\end{itemize}
+需要注意的是，仅由$V$的代数常数构成的集合$B$未必是最小子代数，因为它可能失去了封闭性，例如$\<\Z,+,\times,0,1>$，如果集合仅包含其代数常数，那么得到的是$\qty{0,1}$，但是在该集合上加法运算$+$并不封闭，注意到$1+1=2$，因此要扩充到$\qty{0,1,2}$，但是$1+2=3$，因此要扩充到$\qty{0,1,2,3}$，重复这个过程，我们很容易看出其真正的最小子代数其实是$\<\N,+,\times,0,1>$。

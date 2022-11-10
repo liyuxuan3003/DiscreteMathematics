@@ -1,0 +1,24 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}[scale=0.8]
+    
+\draw (-3,0) ellipse[x radius=2,y radius=4] coordinate (V1);
+\draw (+3,0) ellipse[x radius=2,y radius=4] coordinate (V2);
+
+\path
+    ($(V1)+(0,2.5)$) node[point,name=x,label=left:$x$] {}
+    ($(V1)+(0,1)$) node[point,name=y,label=left:$y$] {}
+    ($(V1)+(0,-2)$) node[point,name=xy,label=below:$x\circ y$] {}
+    ($(V2)+(0,2.5)$) node[point,name=fx,label=right:$f(x)$] {}
+    ($(V2)+(0,1)$) node[point,name=fy,label=right:$f(y)$] {}
+    ($(V2)+(0,-2)$) node[point,name=fxfy,label=below:$f(x)* f(y)$] {};
+
+\draw[-latex,gray] (x)-- node[above] {$f(x)$} (fx);
+\draw[-latex,gray] (y)-- node[above] {$f(y)$} (fy);
+\draw[-latex,gray] (xy)-- node[above] {$f(x\circ y)$} (fxfy);
+\draw[->,gray] (y)-- node[left] {$\circ$} (xy);
+\draw[->,gray] (fy)-- node[right] {$*$} (fxfy);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,148 @@
+\section{二元运算的性质}
+二元运算只要封闭，怎样定义都是可行的，但是我们特别关注其是否具有某些特定的性质。
+
+\subsection{二元运算的交换律、结合律、幂等律}
+\begin{BoxDefinition}[交换律]
+    设$\circ$是$S$上的二元运算，对于$\forall x,y\in S$
+    \begin{Equation}
+        x\circ y=y\circ x
+    \end{Equation}
+    则称$\circ$在$S$上满足\uwave{交换律}，其运算表沿主对角线是对称的。
+\end{BoxDefinition}
+\begin{BoxDefinition}[结合律]
+    设$\circ$是$S$上的二元运算，对于$\forall x,y\in S$
+    \begin{Equation}
+        (x\circ y)\circ z=x\circ(y\circ z)
+    \end{Equation}
+    则称$\circ$在$S$上满足\uwave{结合律}，其运算表没有特别显著的特征。
+\end{BoxDefinition}
+\begin{BoxDefinition}[幂等律]
+    设$\circ$是$S$上的二元运算，对于$\forall x\in S$
+    \begin{Equation}
+        x\circ x=x
+    \end{Equation}
+    则称$\circ$在$S$上满足\uwave{幂等律}，其运算表的主对角元素为自身。
+\end{BoxDefinition}
+运算满足一些运算律是极好的，但是，并不是说，一种好的运算就需要具备全部的运算律，这是完美的平庸，实际的二元运算，例如“加法”、“乘法”、“交”、“并”往往只具备部分运算律。
+
+\subsection{二元运算的分配律、吸收律}
+在\xref{subsec:二元运算的交换律、结合律、幂等律}中定义的交换律、结合律、幂等律都是对于同一个二元运算而言的，但实际上我们可以在集合上定义两个或两个以上的运算，分配律和吸收律就是关于两个运算的运算律。
+
+\begin{BoxDefinition}[分配律]
+    设$\circ,*$是$S$上的两个二元运算，对于$\forall x,y,p\in S$，若分别有
+    \begin{Gather}[6pt]
+        p\circ(x*y) =(p\circ x)*(p\circ y)\\
+        (x*y)\circ p=(x\circ p)*(y\circ p)
+    \end{Gather}
+    则分别称$\circ$运算对$*$运算满足\uwave{左分配律}和\uwave{右分配律}。
+
+    若两式同时成立，即同时有左分配律和右分配律，则称$\circ$运算对$*$运算满足\uwave{分配律}。
+\end{BoxDefinition}
+
+\begin{BoxDefinition}[吸收律]
+    设$\circ,*$是$S$上的两个二元运算，且均满足交换律，对于$\forall x,y\in S$，若有
+    \begin{Equation}
+        x\circ (x*y)=x\qquad x*(x\circ y)=x
+    \end{Equation}
+    则称$\circ$运算与$*$运算满足\uwave{吸收律}。
+\end{BoxDefinition}
+
+\subsection{二元运算的幺元}
+\begin{BoxDefinition}[幺元]
+    设$\circ$为$S$上的二元运算，若$\exists e_l,e_r\in S$，使得对$\forall x\in S$分别有
+    \begin{Equation}
+        e_l\circ x=x\qquad x\circ e_r=x
+    \end{Equation}
+    则称$e_l$和$e_r$分别是$S$中关于$\circ$运算的\uwave{左幺元}和\uwave{右幺元}。
+
+    特别的，若$e\in S$满足$e=e_l=e_r$即左幺元和右幺元相等，则称$e$为$\circ$的\uwave{幺元}。
+\end{BoxDefinition}
+
+关于幺元，我们简要说明几点
+\begin{itemize}
+    \item 在运算表中，左幺元$e_l$所在行的元素与该列的表头$x$相同（$e_l\circ x=x$）。
+    \item 在运算表中，右幺元$e_r$所在列的元素与该行的表头$x$相同（$x\circ e_r=x$）。
+    \item 如果一侧的幺元不止一个，那么另一侧就不存在幺元。
+\end{itemize}
+\begin{BoxTheorem}[幺元的唯一性定理]
+    设$\circ$为$S$上的二元运算，若$e$为$\circ$的幺元，则$e$是唯一的幺元。
+\end{BoxTheorem}\goodbreak
+\begin{Proof}
+    假定$e'$也是幺元，则应有
+    \begin{Equation}
+        e'=e\circ e'=e
+    \end{Equation}
+    即$e'$与$e$实际上是同一元素，因此幺元具备唯一性。
+\end{Proof}
+
+\subsection{二元运算的零元}
+\begin{BoxDefinition}[零元]
+    设$\circ$为$S$上的二元运算，若$\exists \theta_l,\theta_r\in S$，使得对$\forall x\in S$分别有
+    \begin{Equation}
+        \theta_l\circ x=\theta_l\qquad
+        x\circ\theta_r=\theta_r
+    \end{Equation}
+    则称$\theta_l$和$\theta_r$分别是$S$中关于$\circ$运算的\uwave{左零元}和\uwave{右零元}。
+
+    特别的，若$\theta\in S$满足$\theta=\theta_l=\theta_r$即左零元和右零元相等，则称$\theta$为$\circ$的\uwave{零元}。
+\end{BoxDefinition}
+关于零元，我们简要说明几点
+\begin{itemize}
+    \item 在运算表中，左零元$\theta_l$所在行的元素都是它自身（$\theta_l\circ x=\theta_l$）。
+    \item 在运算表中，右零元$\theta_r$所在列的元素都是它自身（$x\circ \theta_r=\theta_r$）。
+    \item 如果一侧的零元不止一个，那么另一侧就不存在零元。
+\end{itemize}
+\begin{BoxTheorem}[幺元的唯一性定理]
+    设$\circ$为$S$上的二元运算，若$\theta$为$\circ$的零元，则$\theta$是唯一的零元。
+\end{BoxTheorem}
+\begin{Proof}
+    假定$\theta'$也是零元，则应有
+    \begin{Equation}
+        \theta'=\theta\circ\theta'=\theta
+    \end{Equation}
+    即$\theta'$与$\theta$实际上是同一元素，因此零元具备唯一性。
+\end{Proof}
+需要指出的是
+\begin{itemize}
+    \item 当$|S|=1$，则这唯一的元素将同时为幺元和零元。
+    \item 当$|S|\geq 2$，则幺元和零元如果存在，那将不会是同一个元素。
+\end{itemize}
+幺元和零元都是可以直接定义的，不过，如果存在幺元，那么就可以基于此定义逆元的概念。
+
+\subsection{二元运算的逆元}
+\begin{BoxDefinition}[逆元]
+    设$\circ$为$S$上的二元运算，而$e$是幺元，则$\forall x\in S$，如果$\exists y_l,y_r\in S$，使得
+    \begin{Equation}
+        y_l\circ x=e\qquad
+        x\circ y_r=e
+    \end{Equation}
+    则称$y$和$y$分别是$S$中$x$关于$\circ$运算的\uwave{左逆元}和\uwave{右逆元}。
+
+    特别的，若$y\in S$满足$y=y_l=y_r$即左右逆元相等，则称$y$为$x$关于$\circ$的\uwave{逆元}。
+\end{BoxDefinition}
+
+如果一个元素$x$具有逆元，我们就说$x$是\uwave{可逆的}。运算表中很容易找到逆元，我们只要观察表中哪个元素是幺元，此时，该元素对应的行表头和列表头就互为彼此的左逆元和右逆元。
+\begin{BoxTheorem}[逆元的唯一性定理]
+    设$\circ$为$S$上可结合的二元运算，若$y$为$x$关于$\circ$的逆元，则$y$是$x$唯一的逆元，记作
+    \begin{Equation}
+        x^{-1}=y
+    \end{Equation}
+\end{BoxTheorem}
+\begin{Proof}
+    假定$y'$也是$x$的逆元，根据\fancyref{def:幺元}\fancyref{def:结合律}
+    \begin{Equation}
+        y'=y'\circ e=y'\circ(x\circ y)=(y'\circ x)\circ y=e\circ y=y 
+    \end{Equation}
+    即$y'$与$y$实际上是同一元素，因此同一元素的逆元具备唯一性。
+\end{Proof}
+
+\subsection{二元运算的消去律}
+\begin{BoxDefinition}[消去律]
+    设$\circ$是$S$上的二元运算，对于$\forall x,y,p\in S$，且$p\neq\theta$，若有
+    \begin{Gather}
+        p\circ x=p\circ y\Rightarrow x=y\\
+        x\circ p=y\circ p\Rightarrow x=y
+    \end{Gather}
+    则称$\circ$运算满足\uwave{消去律}。
+\end{BoxDefinition}
+

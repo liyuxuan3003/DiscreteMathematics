@@ -1,0 +1,29 @@
+\section{二元运算的定义}
+\begin{BoxDefinition}[二元运算]
+    设$S$为集合，函数
+    \begin{Equation}
+        f:S\times S\to S
+    \end{Equation}
+    称为$S$上的\uwave{二元运算}，也称为$S$对$f$封闭。
+\end{BoxDefinition}
+\begin{BoxDefinition}[一元运算]
+    设$S$为集合，函数
+    \begin{Equation}
+        f:S\to S
+    \end{Equation}
+    称为$S$上的\uwave{一元运算}，也称为$S$对$f$封闭。
+\end{BoxDefinition}
+运算在实践中往往通过\uwave{算符}表示，例如$\circ,*,\cdot,\oplus,\otimes$都是常用的抽象算符
+\begin{itemize}
+    \item 对于二元运算$\circ$，如果$z$是$x$与$y$的二元运算的结果，则记为$z=x\circ y$
+    \item 对于一元运算$\circ$，如果$z$是$x$的一元运算的结果，则记为$z=\circ x$
+\end{itemize}
+运算的表示可以通过公式进行，但是如果是有穷集上的运算，那么也可以通过\uwave{运算表}表示
+\begin{Table}[二元运算的运算表]{|c|cccc|}
+<$\circ$&\mc{1}(|c){$a_1$}&\mc{1}(|c){$a_2$}&\mc{1}(|c){$\cdots$}&\mc{1}(|c|){$a_n$}\\>
+    $a_1$&$a_1\circ a_1$&$a_1\circ a_2$&$\cdots$&$a_1\circ a_n$\\
+    $a_2$&$a_2\circ a_1$&$a_2\circ a_2$&$\cdots$&$a_2\circ a_n$\\
+    $\vdots$&$\vdots$&$\vdots$&$\ddots$&$\vdots$\\
+    $a_n$&$a_n\circ a_1$&$a_n\circ a_2$&$\cdots$&$a_n\circ a_n$\\
+\end{Table}\nopagebreak
+这是二元运算的运算表，假如考虑的是一元运算，其就只有一列了，代表一元运算的结果。

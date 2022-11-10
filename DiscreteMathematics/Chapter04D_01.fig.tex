@@ -1,0 +1,20 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}[scale=0.7]
+    
+\draw[save path=\rec] (-5,-2.5) coordinate(L1) rectangle (5,2.5) coordinate(L2);
+
+\draw[save path=\ca,fill=black,fill opacity=0.1] (-2,0) coordinate(A) circle[radius=1.5];
+\draw[save path=\cb,fill=black,fill opacity=0.1] (+2,0) coordinate(B) circle[radius=1.5];
+
+\path (A) node[black] {自反};
+\path (B) node[black] {反自反};
+
+\path ($(L1)!0.5!(L2)$) ++(0,2) node[gray] {\footnotesize 既不自反也不反自反};
+
+\clip[use path=\ca];
+\fill[use path=\cb,fill=black,fill opacity=0.1];
+
+\end{tikzpicture}
+\end{document}

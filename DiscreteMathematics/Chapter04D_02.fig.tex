@@ -1,0 +1,22 @@
+\documentclass{xStandalone}
+
+\begin{document}
+\begin{tikzpicture}[scale=0.7]
+    
+\draw[save path=\rec] (-5,-2.5) coordinate(L1) rectangle (5,2.5) coordinate(L2);
+
+\draw[save path=\ca,fill=black,fill opacity=0.1] (-1.2,0) coordinate(A) circle[radius=1.5];
+\draw[save path=\cb,fill=black,fill opacity=0.1] (+1.2,0) coordinate(B) circle[radius=1.5];
+
+\path (A) node[black] {对称};
+\path (B) node[black] {反对称};
+
+\path ($(L1)!0.5!(L2)$) coordinate(C) ++(0,2) node[gray] {\footnotesize 既不对称也不反对称};
+
+\draw[<-,very thin] (C) ++(0,-0.3) -- (0,-1.7) node[below,gray] {\footnotesize 即对称也反对称};
+
+\clip[use path=\ca];
+\fill[use path=\cb,fill=black,fill opacity=0.1];
+
+\end{tikzpicture}
+\end{document}
