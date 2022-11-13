@@ -17,17 +17,17 @@
 \end{Figure}
 例如对于这两个代数系统
 \begin{Equation}
-    V_1=\<\R,+>\qquad V_2=\<R^{+},\times>
+    V_1=\<\R,+>\qquad V_2=\<\R^{+},\times>
 \end{Equation}
 容易证明$\phi(x)=\e^ x$是$V_1$到$V_2$的同态，因为
 \begin{Equation}
     \forall x,y\in\R\qquad
     \phi(x+y)=\e^{x+y}=\e^{x}\times \e^{y}=\phi(x)\times \phi(y)
 \end{Equation}
-容易证明$\psi(x)=\ln x$是$V_1$到$V_2$的同态，因为
+容易证明$\psi(x)=\ln x$是$V_2$到$V_1$的同态，因为
 \begin{Equation}
     \forall x,y\in\R^{+}\qquad
-    \psi(x\times y)=\ln(x\times y)=\ln x+\ln y+\psi(x)+\psi(y)
+    \psi(x\times y)=\ln(x\times y)=\ln x+\ln y=\psi(x)+\psi(y)
 \end{Equation}
 如果要证明某个映射不是同态映射，则只需要举一个反例即可。
 

@@ -146,11 +146,11 @@
     
     定义$n$元集的任意包含$m(m\leq n)$个元素的子集，为该$n$元集的\ \uwave{$m$元子集}。
 \end{BoxDefinition}
-那么现在的问题是，对于一个$n$元集，它的子集的总数目是多少？我们知道，计算$n$元子集的$m$元子集数目就相当于从$n$个元素中挑选$m$个元素的组合数目，即组合数$\mathrm{C}_n^m$。
+那么现在的问题是，对于一个$n$元集，它的子集的总数目是多少？我们知道，计算$n$元集合的$m$元子集数目就相当于从$n$个元素中挑选$m$个元素的组合数目，即组合数$\mathrm{C}_n^m$。
 
 因此依次考虑$m=1,2,\cdots,n$的$m$元子集，运用二项式定理
 \begin{Equation}
-    \Sum[n=1][m]\mathrm{C}_n^m=C_n^1+C_n^2+\cdots+C_n^m=2^n
+    \Sum[n=1][m]\mathrm{C}_n^m=\mathrm{C}_n^1+\mathrm{C}_n^2+\cdots+\mathrm{C}_n^m=2^n
 \end{Equation}
 即$n$元集的总子集数目为$2^n$，我们为$n$元集的全体子集构成的集合赋予一个名称。
 \begin{BoxDefinition}[幂集]
